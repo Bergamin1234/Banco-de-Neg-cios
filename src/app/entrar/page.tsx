@@ -7,7 +7,7 @@ import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Compass, Lock, Mail, AlertCircle, Sparkles } from "lucide-react";
+import { Compass, Lock, Mail, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,13 +19,6 @@ const loginFormSchema = z.object({
 });
 
 type LoginFormValues = z.infer<typeof loginFormSchema>;
-
-const DEMO_ACCOUNTS = [
-  { label: "Admin Geral", email: "admin@bancodenegocios.com.br", role: "ADMIN" },
-  { label: "Empresa (Hiram Tech)", email: "comercial@hiramtech.com.br", role: "EMPRESA" },
-  { label: "Currículo (DeMolay)", email: "lucas.demolay@email.com", role: "CANDIDATO" },
-  { label: "Currículo (Maçom)", email: "carlos.macom@email.com", role: "CANDIDATO" },
-];
 
 function LoginContent() {
   const router = useRouter();
@@ -39,7 +32,6 @@ function LoginContent() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginFormSchema),
@@ -74,11 +66,6 @@ function LoginContent() {
       setServerError("Erro de conexão ao autenticar. Tente novamente.");
       setLoading(false);
     }
-  }
-
-  function fillDemo(email: string) {
-    setValue("email", email);
-    setValue("password", "Senha@123");
   }
 
   return (
@@ -152,26 +139,6 @@ function LoginContent() {
                 {loading ? "Autenticando..." : "Entrar na Plataforma"}
               </Button>
             </form>
-
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 mb-2.5">
-                <Sparkles className="h-3.5 w-3.5 text-[#C9A227]" />
-                <span>Acesso Rápido de Demonstração (Senha: Senha@123)</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {DEMO_ACCOUNTS.map((acc) => (
-                  <button
-                    key={acc.email}
-                    type="button"
-                    onClick={() => fillDemo(acc.email)}
-                    className="text-left rounded-lg border border-slate-200 px-2.5 py-2 text-xs hover:border-[#0F2544] hover:bg-slate-50 transition-colors cursor-pointer"
-                  >
-                    <div className="font-semibold text-[#0F2544] truncate">{acc.label}</div>
-                    <div className="text-[11px] text-slate-500 truncate">{acc.email}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className="mt-5 text-center text-sm text-slate-600">
               Ainda não tem cadastro?{" "}

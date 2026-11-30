@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "Banco de Negócios — Empresas, Promoções e Carreiras",
     description:
       "Encontre empresas de confiança, divulgue seu negócio no WhatsApp e Instagram e acesse o banco gratuito de currículos e vagas.",
-    images: ["/seed/banner-hero-1.svg"],
+    images: ["/api/og"],
   },
 };
 

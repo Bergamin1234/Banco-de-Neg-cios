@@ -1103,18 +1103,6 @@ export function AdvertiserDashboard({
                         }}
                       />
                     </label>
-                    {!bannerForm.imageUrl && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() =>
-                          setBannerForm((b) => ({ ...b, imageUrl: "/seed/banner-hero-1.svg" }))
-                        }
-                      >
-                        Usar Modelo Institucional Padrão
-                      </Button>
-                    )}
                   </div>
                 </div>
 

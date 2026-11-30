@@ -117,7 +117,7 @@ export default async function HomePage() {
         FALLBACK_JOBS,
         FALLBACK_PLANS,
         FALLBACK_BANNER_FORMATS,
-        4,
+        0,
       ];
 
   return (
@@ -239,11 +239,25 @@ export default async function HomePage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {featuredBusinesses.map((business) => (
-            <BusinessCard key={business.id} business={business} />
-          ))}
-        </div>
+        {featuredBusinesses.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-3">
+            <h3 className="text-lg font-bold text-[#0F2544]">
+              Espaço pronto para as primeiras empresas da rede
+            </h3>
+            <p className="text-sm text-slate-500 max-w-lg mx-auto">
+              Cadastre sua empresa para aparecer em destaque no diretório com botões diretos para WhatsApp e Instagram.
+            </p>
+            <Button asChild variant="gold">
+              <Link href="/cadastro?tipo=EMPRESA">Anunciar Minha Empresa Agora</Link>
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {featuredBusinesses.map((business) => (
+              <BusinessCard key={business.id} business={business} />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 5. Banner Promocional Intermediário (MEIO_PAGINA) */}
@@ -301,27 +315,33 @@ export default async function HomePage() {
               </div>
 
               <div className="space-y-2.5">
-                {latestJobs.map((job) => (
-                  <Link
-                    key={job.id}
-                    href={`/vagas/${job.id}`}
-                    className="block rounded-xl border border-slate-200 p-4 hover:border-[#0F2544] hover:bg-slate-50/70 transition-all"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="font-semibold text-sm text-[#0F2544]">{job.title}</div>
-                      <Badge variant="outline" className="text-[11px] shrink-0">
-                        {WORK_MODEL_LABELS[job.workModel]}
-                      </Badge>
-                    </div>
-                    <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
-                      <span>{job.business.name}</span>
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3" />
-                        {job.city}/{job.state}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+                {latestJobs.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+                    Nenhuma vaga publicada ainda. Empresas cadastradas podem divulgar oportunidades gratuitamente.
+                  </div>
+                ) : (
+                  latestJobs.map((job) => (
+                    <Link
+                      key={job.id}
+                      href={`/vagas/${job.id}`}
+                      className="block rounded-xl border border-slate-200 p-4 hover:border-[#0F2544] hover:bg-slate-50/70 transition-all"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="font-semibold text-sm text-[#0F2544]">{job.title}</div>
+                        <Badge variant="outline" className="text-[11px] shrink-0">
+                          {WORK_MODEL_LABELS[job.workModel]}
+                        </Badge>
+                      </div>
+                      <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
+                        <span>{job.business.name}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3" />
+                          {job.city}/{job.state}
+                        </span>
+                      </div>
+                    </Link>
+                  ))
+                )}
               </div>
             </div>
           </div>

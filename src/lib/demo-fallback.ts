@@ -1,4 +1,6 @@
-import { BannerPosition, BannerStatus, BusinessStatus, ContractType, PlanInterval, ResumeAffiliation, WorkModel } from "@prisma/client";
+import { BannerPosition, PlanInterval } from "@prisma/client";
+import type { PublicBannerItem } from "@/components/promo-banner-carousel";
+import type { BusinessCardData } from "@/components/business-card";
 
 export function hasDatabaseUrl(): boolean {
   const url = process.env.DATABASE_URL;
@@ -10,177 +12,37 @@ export function hasDatabaseUrl(): boolean {
 }
 
 export const FALLBACK_CATEGORIES = [
-  { id: "cat-1", name: "Advocacia & Jurídico", slug: "advocacia-juridico", icon: "Scale", description: null, sortOrder: 1, createdAt: new Date(), _count: { businesses: 1 } },
-  { id: "cat-2", name: "Contabilidade & Finanças", slug: "contabilidade-financas", icon: "Calculator", description: null, sortOrder: 2, createdAt: new Date(), _count: { businesses: 1 } },
-  { id: "cat-3", name: "Tecnologia & Sistemas", slug: "tecnologia-sistemas", icon: "Laptop", description: null, sortOrder: 3, createdAt: new Date(), _count: { businesses: 1 } },
-  { id: "cat-4", name: "Saúde & Odontologia", slug: "saude-odontologia", icon: "Stethoscope", description: null, sortOrder: 4, createdAt: new Date(), _count: { businesses: 1 } },
-  { id: "cat-5", name: "Engenharia & Arquitetura", slug: "engenharia-arquitetura", icon: "HardHat", description: null, sortOrder: 5, createdAt: new Date(), _count: { businesses: 1 } },
+  { id: "cat-1", name: "Advocacia & Jurídico", slug: "advocacia-juridico", icon: "Scale", description: null, sortOrder: 1, createdAt: new Date(), _count: { businesses: 0 } },
+  { id: "cat-2", name: "Contabilidade & Finanças", slug: "contabilidade-financas", icon: "Calculator", description: null, sortOrder: 2, createdAt: new Date(), _count: { businesses: 0 } },
+  { id: "cat-3", name: "Tecnologia & Sistemas", slug: "tecnologia-sistemas", icon: "Laptop", description: null, sortOrder: 3, createdAt: new Date(), _count: { businesses: 0 } },
+  { id: "cat-4", name: "Saúde & Odontologia", slug: "saude-odontologia", icon: "Stethoscope", description: null, sortOrder: 4, createdAt: new Date(), _count: { businesses: 0 } },
+  { id: "cat-5", name: "Engenharia & Arquitetura", slug: "engenharia-arquitetura", icon: "HardHat", description: null, sortOrder: 5, createdAt: new Date(), _count: { businesses: 0 } },
   { id: "cat-6", name: "Gastronomia & Eventos", slug: "gastronomia-eventos", icon: "Utensils", description: null, sortOrder: 6, createdAt: new Date(), _count: { businesses: 0 } },
   { id: "cat-7", name: "Consultoria Empresarial", slug: "consultoria-empresarial", icon: "Briefcase", description: null, sortOrder: 7, createdAt: new Date(), _count: { businesses: 0 } },
   { id: "cat-8", name: "Automotivo & Logística", slug: "automotivo-logistica", icon: "Car", description: null, sortOrder: 8, createdAt: new Date(), _count: { businesses: 0 } },
 ];
 
-export const FALLBACK_HERO_BANNERS = [
-  {
-    id: "ban-1",
-    title: "Hiram Tech — Sistemas & Automação de WhatsApp com 20% OFF",
-    subtitle: "Modernize o atendimento da sua empresa com condições exclusivas da rede",
-    imageUrl: "/seed/banner-hero-1.svg",
-    mobileImageUrl: "/seed/banner-hero-1.svg",
-    targetUrl: null,
-    whatsappNumber: "41996118899",
-    whatsappMessage: "Olá! Vi o banner da Hiram Tech no Banco de Negócios.",
-    instagramHandle: "@hiramtech.oficial",
-    position: BannerPosition.HERO_CAROUSEL,
-    status: BannerStatus.ATIVO,
-  },
-  {
-    id: "ban-2",
-    title: "Diagnóstico Tributário e Holding Familiar — Monteiro Advocacia",
-    subtitle: "Agende uma reunião estratégica com nossa equipe especializada",
-    imageUrl: "/seed/banner-hero-2.svg",
-    mobileImageUrl: "/seed/banner-hero-2.svg",
-    targetUrl: null,
-    whatsappNumber: "11988112233",
-    whatsappMessage: "Olá! Vi o banner da Monteiro Advocacia no Banco de Negócios.",
-    instagramHandle: "@monteiroadvocacia.br",
-    position: BannerPosition.HERO_CAROUSEL,
-    status: BannerStatus.ATIVO,
-  },
-];
+export const FALLBACK_HERO_BANNERS: PublicBannerItem[] = [];
 
-export const FALLBACK_MID_BANNER = {
-  id: "ban-3",
-  title: "Abertura de CNPJ Gratuita + 1ª Mensalidade Isenta na Vale Contábil",
-  subtitle: "Contabilidade digital consultiva para empresas e profissionais liberais",
-  imageUrl: "/seed/banner-mid-1.svg",
-  mobileImageUrl: "/seed/banner-mid-1.svg",
-  targetUrl: null,
-  whatsappNumber: "31997445566",
-  whatsappMessage: "Olá! Vi a promoção da Vale Contabilidade no Banco de Negócios.",
-  instagramHandle: "@valecontabilconsultiva",
-  position: BannerPosition.MEIO_PAGINA,
-  status: BannerStatus.ATIVO,
-};
+export const FALLBACK_MID_BANNER: PublicBannerItem | null = null;
 
-export const FALLBACK_BUSINESSES = [
-  {
-    id: "bus-1",
-    userId: "u-1",
-    categoryId: "cat-1",
-    name: "Monteiro & Associados Advocacia Empresarial",
-    slug: "monteiro-associados-advocacia",
-    headline: "Direito Empresarial, Tributário e Planejamento Patrimonial com ética e excelência.",
-    description: "Escritório com mais de 15 anos de atuação na assessoria jurídica preventiva e contenciosa para empresas de pequeno, médio e grande porte.",
-    servicesText: "• Planejamento Societário e Holding Familiar\n• Recuperação Tributária\n• Contratos Comerciais",
-    openingHours: "Segunda a Sexta, das 08h30 às 18h30",
-    logoUrl: "/seed/logo-monteiro.svg",
-    coverUrl: "/seed/banner-hero-2.svg",
-    phone: "1132445566",
-    whatsapp: "11988112233",
-    instagram: "@monteiroadvocacia.br",
-    website: "https://monteiroadvocacia.com.br",
-    city: "São Paulo",
-    state: "SP",
-    address: "Av. Paulista, 1578, Conj. 904 — Bela Vista",
-    featured: true,
-    status: BusinessStatus.ATIVO,
-    viewsCount: 428,
-    whatsappClicks: 74,
-    instagramClicks: 39,
-    category: { id: "cat-1", name: "Advocacia & Jurídico", slug: "advocacia-juridico", icon: "Scale", description: null, sortOrder: 1, createdAt: new Date() },
-    user: { id: "u-1", name: "Dr. Henrique Monteiro", isVerifiedBrother: true, loja: "ARLS Fraternidade Paulista nº 108" },
-    images: [{ id: "img-1", businessId: "bus-1", url: "/seed/logo-monteiro.svg", caption: "Identidade institucional", sortOrder: 1, createdAt: new Date() }],
-    jobs: [],
-  },
-  {
-    id: "bus-2",
-    userId: "u-2",
-    categoryId: "cat-2",
-    name: "Vale Contabilidade & BPO Financeiro",
-    slug: "vale-contabilidade-bpo",
-    headline: "Contabilidade consultiva digital e gestão financeira terceirizada para sua empresa crescer.",
-    description: "Especialistas em contabilidade consultiva, enquadramento tributário inteligente e BPO Financeiro completo.",
-    servicesText: "• Abertura e Regularização de Empresas\n• Contabilidade Digital Mensal\n• BPO Financeiro",
-    openingHours: "Segunda a Sexta, das 08h00 às 18h00",
-    logoUrl: "/seed/logo-vale.svg",
-    coverUrl: "/seed/banner-mid-1.svg",
-    phone: "3133221100",
-    whatsapp: "31997445566",
-    instagram: "@valecontabilconsultiva",
-    website: "https://valecontabil.com.br",
-    city: "Belo Horizonte",
-    state: "MG",
-    address: "Av. do Contorno, 6500 — Savassi",
-    featured: true,
-    status: BusinessStatus.ATIVO,
-    viewsCount: 365,
-    whatsappClicks: 62,
-    instagramClicks: 28,
-    category: { id: "cat-2", name: "Contabilidade & Finanças", slug: "contabilidade-financas", icon: "Calculator", description: null, sortOrder: 2, createdAt: new Date() },
-    user: { id: "u-2", name: "Roberto Vale", isVerifiedBrother: true, loja: "ARLS Estrela de Minas nº 77" },
-    images: [],
-    jobs: [],
-  },
-  {
-    id: "bus-3",
-    userId: "u-3",
-    categoryId: "cat-3",
-    name: "Hiram Tech — Software, CRM & Automação",
-    slug: "hiram-tech-software-automacao",
-    headline: "Desenvolvimento de sistemas web, aplicativos e automação de vendas no WhatsApp.",
-    description: "Transformamos a operação comercial e produtiva da sua empresa com software sob medida e chatbots para WhatsApp Business.",
-    servicesText: "• Sistemas Web e Apps Mobile\n• Automação de WhatsApp e CRM\n• Inteligência Artificial",
-    openingHours: "Segunda a Sexta, das 09h00 às 18h30",
-    logoUrl: "/seed/logo-hiram.svg",
-    coverUrl: "/seed/banner-hero-1.svg",
-    phone: "4130228899",
-    whatsapp: "41996118899",
-    instagram: "@hiramtech.oficial",
-    website: "https://hiramtech.com.br",
-    city: "Curitiba",
-    state: "PR",
-    address: "Rua XV de Novembro, 1200 — Centro",
-    featured: true,
-    status: BusinessStatus.ATIVO,
-    viewsCount: 519,
-    whatsappClicks: 96,
-    instagramClicks: 54,
-    category: { id: "cat-3", name: "Tecnologia & Sistemas", slug: "tecnologia-sistemas", icon: "Laptop", description: null, sortOrder: 3, createdAt: new Date() },
-    user: { id: "u-3", name: "André Nogueira", isVerifiedBrother: true, loja: "ARLS Luz e Sabedoria nº 33" },
-    images: [],
-    jobs: [],
-  },
-  {
-    id: "bus-4",
-    userId: "u-4",
-    categoryId: "cat-4",
-    name: "OdontoPremium Implantes & Estética Oral",
-    slug: "odontopremium-implantes-estetica",
-    headline: "Implantodontia digital, lentes em porcelana e reabilitação oral humanizada.",
-    description: "Clínica odontológica multidisciplinar equipada com scanner intraoral 3D e tabela fraterna especial.",
-    servicesText: "• Implantes Guiados\n• Lentes de Contato Dental\n• Alinhadores Invisíveis",
-    openingHours: "Segunda a Sábado, das 08h00 às 19h00",
-    logoUrl: "/seed/logo-odonto.svg",
-    coverUrl: null,
-    phone: "2125443322",
-    whatsapp: "21995223344",
-    instagram: "@odontopremium.rj",
-    website: "https://odontopremium.com.br",
-    city: "Rio de Janeiro",
-    state: "RJ",
-    address: "Av. das Américas, 3500 — Barra da Tijuca",
-    featured: true,
-    status: BusinessStatus.ATIVO,
-    viewsCount: 284,
-    whatsappClicks: 51,
-    instagramClicks: 44,
-    category: { id: "cat-4", name: "Saúde & Odontologia", slug: "saude-odontologia", icon: "Stethoscope", description: null, sortOrder: 4, createdAt: new Date() },
-    user: { id: "u-4", name: "Dr. Marcelo Tavares", isVerifiedBrother: true, loja: "ARLS União e Trabalho nº 15" },
-    images: [],
-    jobs: [],
-  },
-];
+export const FALLBACK_BUSINESSES: (BusinessCardData & {
+  userId: string;
+  categoryId: string;
+  servicesText: string | null;
+  openingHours: string | null;
+  coverUrl: string | null;
+  phone: string | null;
+  website: string | null;
+  address: string | null;
+  status: "ATIVO";
+  viewsCount: number;
+  whatsappClicks: number;
+  instagramClicks: number;
+  images: { id: string; url: string; caption: string | null }[];
+  jobs: { id: string; title: string; city: string; state: string; workModel: "PRESENCIAL" | "HIBRIDO" | "REMOTO" }[];
+  user: { id: string; name: string; isVerifiedBrother: boolean; loja: string | null };
+})[] = [];
 
 export const FALLBACK_PLANS = [
   {
@@ -227,50 +89,22 @@ export const FALLBACK_BANNER_FORMATS = [
   { id: "bf-3", position: BannerPosition.DESTAQUE_CATEGORIA, name: "Destaque de Categoria", dimensionsLabel: "1600x420px", priceCents: 4500, active: true },
 ];
 
-export const FALLBACK_JOBS = [
-  {
-    id: "job-1",
-    businessId: "bus-3",
-    title: "Desenvolvedor(a) Full-Stack Next.js / TypeScript",
-    description: "Atuação no desenvolvimento de plataformas SaaS e integrações com APIs de WhatsApp e PIX.",
-    requirements: "• Experiência com React, Next.js e TypeScript\n• Conhecimento em PostgreSQL / Prisma",
-    area: "Tecnologia & Desenvolvimento",
-    city: "Curitiba",
-    state: "PR",
-    workModel: WorkModel.REMOTO,
-    contractType: ContractType.PJ,
-    salaryRange: "R$ 7.500,00 a R$ 10.500,00",
-    contactWhatsapp: "41996118899",
-    contactEmail: "vagas@hiramtech.com.br",
-    active: true,
-    viewsCount: 142,
-    createdAt: new Date(),
-    business: { id: "bus-3", name: "Hiram Tech — Software, CRM & Automação", slug: "hiram-tech-software-automacao", logoUrl: "/seed/logo-hiram.svg", city: "Curitiba", state: "PR" },
-  },
-  {
-    id: "job-2",
-    businessId: "bus-2",
-    title: "Analista de BPO Financeiro & Controladoria",
-    description: "Atendimento consultivo de carteira de empresas clientes, conciliação e indicadores.",
-    requirements: "• Ciências Contábeis ou Administração\n• Excel e Power BI",
-    area: "Finanças & Contabilidade",
-    city: "Belo Horizonte",
-    state: "MG",
-    workModel: WorkModel.HIBRIDO,
-    contractType: ContractType.CLT,
-    salaryRange: "R$ 4.200,00 + Benefícios",
-    contactWhatsapp: "31997445566",
-    contactEmail: "rh@valecontabil.com.br",
-    active: true,
-    viewsCount: 98,
-    createdAt: new Date(),
-    business: { id: "bus-2", name: "Vale Contabilidade & BPO Financeiro", slug: "vale-contabilidade-bpo", logoUrl: "/seed/logo-vale.svg", city: "Belo Horizonte", state: "MG" },
-  },
-];
-
-export const FALLBACK_RESUME_COUNTS = [
-  { affiliation: ResumeAffiliation.MACOM, _count: { _all: 1 } },
-  { affiliation: ResumeAffiliation.DEMOLAY, _count: { _all: 1 } },
-  { affiliation: ResumeAffiliation.FDJ, _count: { _all: 1 } },
-  { affiliation: ResumeAffiliation.COMUNIDADE, _count: { _all: 1 } },
-];
+export const FALLBACK_JOBS: {
+  id: string;
+  businessId: string;
+  title: string;
+  description: string;
+  requirements: string | null;
+  area: string;
+  city: string;
+  state: string;
+  workModel: "PRESENCIAL" | "HIBRIDO" | "REMOTO";
+  contractType: "CLT" | "PJ" | "ESTAGIO" | "JOVEM_APRENDIZ" | "FREELANCER";
+  salaryRange: string | null;
+  contactWhatsapp: string | null;
+  contactEmail: string | null;
+  active: boolean;
+  viewsCount: number;
+  createdAt: Date;
+  business: { id: string; name: string; slug: string; logoUrl: string | null; city: string; state: string };
+}[] = [];

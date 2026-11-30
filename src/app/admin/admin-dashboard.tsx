@@ -162,7 +162,7 @@ export function AdminDashboard({
     position: "HERO_CAROUSEL" as BannerPosition,
     title: "",
     subtitle: "",
-    imageUrl: "/seed/banner-hero-1.svg",
+    imageUrl: "",
     whatsappNumber: "",
     instagramHandle: "",
     daysValid: 30,
