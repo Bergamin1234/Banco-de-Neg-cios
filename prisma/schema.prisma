@@ -6,3 +6,340 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum UserRole {
+  ADMIN
+  EMPRESA
+  CANDIDATO
+}
+
+enum BusinessStatus {
+  PENDENTE_PAGAMENTO
+  EM_ANALISE
+  ATIVO
+  EXPIRADO
+  SUSPENSO
+}
+
+enum PlanInterval {
+  MONTHLY
+  YEARLY
+}
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  PAST_DUE
+  EXPIRED
+  CANCELED
+}
+
+enum PaymentReferenceType {
+  SUBSCRIPTION
+  BANNER
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum BannerPosition {
+  HERO_CAROUSEL
+  MEIO_PAGINA
+  DESTAQUE_CATEGORIA
+}
+
+enum BannerStatus {
+  PENDENTE_PAGAMENTO
+  EM_ANALISE
+  ATIVO
+  EXPIRADO
+  PAUSADO
+}
+
+enum ResumeAffiliation {
+  MACOM
+  DEMOLAY
+  FDJ
+  COMUNIDADE
+}
+
+enum WorkModel {
+  PRESENCIAL
+  HIBRIDO
+  REMOTO
+}
+
+enum ContractType {
+  CLT
+  PJ
+  ESTAGIO
+  JOVEM_APRENDIZ
+  FREELANCER
+}
+
+enum ApplicationStatus {
+  ENVIADO
+  EM_ANALISE
+  CONTATADO
+  ARQUIVADO
+}
+
+model User {
+  id                String     @id @default(cuid())
+  name              String
+  email             String     @unique
+  passwordHash      String
+  role              UserRole   @default(CANDIDATO)
+  phone             String?
+  loja              String?
+  cim               String?
+  isVerifiedBrother Boolean    @default(false)
+  avatarUrl         String?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  businesses        Business[]
+  payments          Payment[]
+  resume            Resume?
+
+  @@index([role])
+}
+
+model Category {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  icon        String        @default("Building2")
+  description String?
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+
+  businesses  Business[]
+  banners     PromoBanner[]
+}
+
+model Business {
+  id              String          @id @default(cuid())
+  userId          String
+  categoryId      String
+  name            String
+  slug            String          @unique
+  headline        String?
+  description     String          @db.Text
+  servicesText    String?         @db.Text
+  openingHours    String?
+  logoUrl         String?
+  coverUrl        String?
+  phone           String?
+  whatsapp        String
+  instagram       String?
+  website         String?
+  city            String
+  state           String
+  address         String?
+  featured        Boolean         @default(false)
+  status          BusinessStatus  @default(PENDENTE_PAGAMENTO)
+  viewsCount      Int             @default(0)
+  whatsappClicks  Int             @default(0)
+  instagramClicks Int             @default(0)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category        Category        @relation(fields: [categoryId], references: [id])
+  images          BusinessImage[]
+  subscriptions   Subscription[]
+  banners         PromoBanner[]
+  jobs            Job[]
+
+  @@index([status, featured])
+  @@index([categoryId])
+  @@index([city, state])
+  @@index([userId])
+}
+
+model BusinessImage {
+  id         String   @id @default(cuid())
+  businessId String
+  url        String
+  caption    String?
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  @@index([businessId])
+}
+
+model SubscriptionPlan {
+  id            String         @id @default(cuid())
+  name          String
+  code          String         @unique
+  description   String?
+  priceCents    Int
+  interval      PlanInterval
+  graceDays     Int            @default(5)
+  features      String[]
+  active        Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  subscriptions Subscription[]
+}
+
+model BannerFormatConfig {
+  id              String         @id @default(cuid())
+  position        BannerPosition @unique
+  name            String
+  description     String?
+  dimensionsLabel String
+  priceCents      Int
+  active          Boolean        @default(true)
+  updatedAt       DateTime       @updatedAt
+}
+
+model Subscription {
+  id                 String             @id @default(cuid())
+  businessId         String
+  planId             String
+  status             SubscriptionStatus @default(PENDING)
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  graceEndsAt        DateTime?
+  externalId         String?
+  paymentMethod      String             @default("PIX")
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  business           Business           @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  plan               SubscriptionPlan   @relation(fields: [planId], references: [id])
+
+  @@index([businessId, status])
+  @@index([currentPeriodEnd])
+}
+
+model Payment {
+  id            String               @id @default(cuid())
+  userId        String
+  referenceType PaymentReferenceType
+  referenceId   String
+  amountCents   Int
+  status        PaymentStatus        @default(PENDING)
+  provider      String               @default("MOCK")
+  externalId    String?
+  paymentMethod String               @default("PIX")
+  pixQrCode     String?              @db.Text
+  pixCopyPaste  String?              @db.Text
+  invoiceUrl    String?
+  paidAt        DateTime?
+  createdAt     DateTime             @default(now())
+
+  user          User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([referenceType, referenceId])
+}
+
+model PromoBanner {
+  id              String         @id @default(cuid())
+  businessId      String?
+  categoryId      String?
+  title           String
+  subtitle        String?
+  imageUrl        String
+  mobileImageUrl  String?
+  targetUrl       String?
+  whatsappNumber  String?
+  whatsappMessage String?
+  instagramHandle String?
+  position        BannerPosition
+  priceCents      Int
+  startDate       DateTime
+  endDate         DateTime
+  status          BannerStatus   @default(PENDENTE_PAGAMENTO)
+  viewsCount      Int            @default(0)
+  clicksCount     Int            @default(0)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  business        Business?      @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  category        Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@index([position, status])
+  @@index([startDate, endDate])
+}
+
+model Resume {
+  id            String            @id @default(cuid())
+  userId        String            @unique
+  fullName      String
+  photoUrl      String?
+  affiliation   ResumeAffiliation
+  headline      String
+  area          String
+  summary       String            @db.Text
+  experiences   String?           @db.Text
+  education     String?           @db.Text
+  city          String
+  state         String
+  phone         String?
+  whatsapp      String
+  linkedin      String?
+  pdfUrl        String?
+  skills        String[]
+  isPublic      Boolean           @default(true)
+  lgpdConsentAt DateTime
+  viewsCount    Int               @default(0)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications  JobApplication[]
+
+  @@index([affiliation, isPublic])
+  @@index([area, city])
+}
+
+model Job {
+  id              String           @id @default(cuid())
+  businessId      String
+  title           String
+  description     String           @db.Text
+  requirements    String?          @db.Text
+  area            String
+  city            String
+  state           String
+  workModel       WorkModel        @default(PRESENCIAL)
+  contractType    ContractType     @default(CLT)
+  salaryRange     String?
+  contactWhatsapp String?
+  contactEmail    String?
+  active          Boolean          @default(true)
+  viewsCount      Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  business        Business         @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  applications    JobApplication[]
+
+  @@index([active, area])
+  @@index([city, state])
+}
+
+model JobApplication {
+  id        String            @id @default(cuid())
+  jobId     String
+  resumeId  String
+  message   String?           @db.Text
+  status    ApplicationStatus @default(ENVIADO)
+  createdAt DateTime          @default(now())
+
+  job       Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  resume    Resume            @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, resumeId])
+}

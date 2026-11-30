@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071224" />
+      <stop offset="55%" stop-color="#0F2544" />
+      <stop offset="100%" stop-color="#1D3F72" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="560" fill="url(#bg)" />
+  <circle cx="1420" cy="110" r="260" fill="#C9A227" fill-opacity="0.10" />
+  <circle cx="1520" cy="500" r="180" fill="#C9A227" fill-opacity="0.14" />
+  <rect x="64" y="64" width="290" height="46" rx="23" fill="#C9A227" />
+  <text x="209" y="94" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#0F2544" text-anchor="middle">ASSESSORIA JURÍDICA</text>
+  <text x="64" y="215" font-family="Arial, sans-serif" font-size="56" font-weight="bold" fill="#FFFFFF">Monteiro & Associados Advocacia Empresarial</text>
+  <text x="64" y="285" font-family="Arial, sans-serif" font-size="28" fill="#E2E8F0">Diagnóstico Societário, Tributário e Proteção Patrimonial</text>
+  <rect x="64" y="355" width="330" height="64" rx="14" fill="#C9A227" />
+  <text x="229" y="396" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#0F2544" text-anchor="middle">Falar no WhatsApp Agora →</text>
+</svg>
