@@ -135,7 +135,7 @@ class S3CompatibleStorageProvider implements StorageProvider {
     };
   }
 
-  async delete(_url: string): Promise<void> {
+  async delete(): Promise<void> {
     // No-op safe cleanup for generic S3 pre-signed/REST setup
   }
 }
