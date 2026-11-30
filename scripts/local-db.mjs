@@ -1,5 +1,5 @@
 import EmbeddedPostgres from "embedded-postgres";
-import path from "path";
+import path from "node:path";
 
 async function main() {
   const dbDir = path.join(process.cwd(), ".postgres-data");
@@ -14,14 +14,9 @@ async function main() {
   });
 
   console.log("Inicializando PostgreSQL local embarcado na porta 5432...");
-  await pg.initialise().catch(() => {
-    // Já inicializado anteriormente
-  });
-
+  await pg.initialise().catch(() => {});
   await pg.start();
-  await pg.createDatabase("banco_de_negocios").catch(() => {
-    // Banco já existe
-  });
+  await pg.createDatabase("banco_de_negocios").catch(() => {});
 
   console.log("PostgreSQL ativo em postgresql://postgres:postgres@localhost:5432/banco_de_negocios");
 
@@ -34,7 +29,6 @@ async function main() {
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
 
-  // Mantém processo vivo
   setInterval(() => {}, 60_000);
 }
 
