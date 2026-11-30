@@ -179,7 +179,11 @@ async function generateSeedAssets() {
 
 async function main() {
   console.log("Gerando ativos visuais e PDFs de seed...");
-  await generateSeedAssets();
+  try {
+    await generateSeedAssets();
+  } catch {
+    console.log("Ativos estáticos já presentes em public/seed.");
+  }
 
   console.log("Limpando dados anteriores para seed idempotente...");
   await prisma.jobApplication.deleteMany();

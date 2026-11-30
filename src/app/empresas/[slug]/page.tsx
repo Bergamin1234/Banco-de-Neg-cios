@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { FALLBACK_BUSINESSES, hasDatabaseUrl } from "@/lib/demo-fallback";
 import { auth } from "@/auth";
 import { BusinessStatus } from "@prisma/client";
 import { Badge } from "@/components/ui/badge";
@@ -32,10 +33,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const business = await prisma.business.findUnique({
-    where: { slug },
-    include: { category: true },
-  });
+  const business = hasDatabaseUrl()
+    ? await prisma.business.findUnique({
+        where: { slug },
+        include: { category: true },
+      })
+    : FALLBACK_BUSINESSES.find((b) => b.slug === slug);
 
   if (!business) {
     return { title: "Empresa não encontrada" };
@@ -68,15 +71,17 @@ export default async function EmpresaDetalhePage({
   const { slug } = await params;
   const session = await auth();
 
-  const business = await prisma.business.findUnique({
-    where: { slug },
-    include: {
-      category: true,
-      user: { select: { id: true, name: true, loja: true, isVerifiedBrother: true } },
-      images: { orderBy: { sortOrder: "asc" } },
-      jobs: { where: { active: true }, orderBy: { createdAt: "desc" } },
-    },
-  });
+  const business = hasDatabaseUrl()
+    ? await prisma.business.findUnique({
+        where: { slug },
+        include: {
+          category: true,
+          user: { select: { id: true, name: true, loja: true, isVerifiedBrother: true } },
+          images: { orderBy: { sortOrder: "asc" } },
+          jobs: { where: { active: true }, orderBy: { createdAt: "desc" } },
+        },
+      })
+    : FALLBACK_BUSINESSES.find((b) => b.slug === slug);
 
   if (!business) notFound();
 

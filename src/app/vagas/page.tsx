@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BriefcaseBusiness, Building2, MapPin, Search, X } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { FALLBACK_JOBS, hasDatabaseUrl } from "@/lib/demo-fallback";
 import { BusinessStatus, Prisma, WorkModel } from "@prisma/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -60,15 +61,17 @@ export default async function VagasPage({
       : {}),
   };
 
-  const jobs = await prisma.job.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    include: {
-      business: {
-        select: { id: true, name: true, slug: true, logoUrl: true },
-      },
-    },
-  });
+  const jobs = hasDatabaseUrl()
+    ? await prisma.job.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        include: {
+          business: {
+            select: { id: true, name: true, slug: true, logoUrl: true },
+          },
+        },
+      })
+    : FALLBACK_JOBS;
 
   const hasFilters = Boolean(q || area || cidade || uf || modalidade);
 

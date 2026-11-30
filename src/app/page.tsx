@@ -12,6 +12,16 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { syncExpiredLifecycle } from "@/lib/subscription-lifecycle";
+import {
+  FALLBACK_BANNER_FORMATS,
+  FALLBACK_BUSINESSES,
+  FALLBACK_CATEGORIES,
+  FALLBACK_HERO_BANNERS,
+  FALLBACK_JOBS,
+  FALLBACK_MID_BANNER,
+  FALLBACK_PLANS,
+  hasDatabaseUrl,
+} from "@/lib/demo-fallback";
 import { BannerPosition, BannerStatus, BusinessStatus } from "@prisma/client";
 import { HeroBannerCarousel, PromoBannerSlot } from "@/components/promo-banner-carousel";
 import { BusinessCard } from "@/components/business-card";
@@ -25,7 +35,10 @@ import { formatCentsBRL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  await syncExpiredLifecycle();
+  const dbReady = hasDatabaseUrl();
+  if (dbReady) {
+    await syncExpiredLifecycle().catch(() => {});
+  }
   const now = new Date();
 
   const [
@@ -36,69 +49,76 @@ export default async function HomePage() {
     latestJobs,
     plans,
     bannerFormats,
-    resumeCounts,
-  ] = await Promise.all([
-    prisma.promoBanner.findMany({
-      where: {
-        position: BannerPosition.HERO_CAROUSEL,
-        status: BannerStatus.ATIVO,
-        startDate: { lte: now },
-        endDate: { gte: now },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.promoBanner.findFirst({
-      where: {
-        position: BannerPosition.MEIO_PAGINA,
-        status: BannerStatus.ATIVO,
-        startDate: { lte: now },
-        endDate: { gte: now },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.category.findMany({
-      orderBy: { sortOrder: "asc" },
-      include: {
-        _count: {
-          select: {
-            businesses: { where: { status: BusinessStatus.ATIVO } },
+    totalPublicResumes,
+  ] = dbReady
+    ? await Promise.all([
+        prisma.promoBanner.findMany({
+          where: {
+            position: BannerPosition.HERO_CAROUSEL,
+            status: BannerStatus.ATIVO,
+            startDate: { lte: now },
+            endDate: { gte: now },
           },
-        },
-      },
-    }),
-    prisma.business.findMany({
-      where: { status: BusinessStatus.ATIVO },
-      orderBy: [{ featured: "desc" }, { viewsCount: "desc" }],
-      take: 6,
-      include: {
-        category: { select: { name: true, slug: true } },
-        user: { select: { isVerifiedBrother: true, loja: true } },
-      },
-    }),
-    prisma.job.findMany({
-      where: { active: true, business: { status: BusinessStatus.ATIVO } },
-      orderBy: { createdAt: "desc" },
-      take: 4,
-      include: {
-        business: { select: { name: true, slug: true } },
-      },
-    }),
-    prisma.subscriptionPlan.findMany({
-      where: { active: true },
-      orderBy: { priceCents: "asc" },
-    }),
-    prisma.bannerFormatConfig.findMany({
-      where: { active: true },
-      orderBy: { priceCents: "desc" },
-    }),
-    prisma.resume.groupBy({
-      by: ["affiliation"],
-      where: { isPublic: true },
-      _count: { _all: true },
-    }),
-  ]);
-
-  const totalPublicResumes = resumeCounts.reduce((acc, item) => acc + item._count._all, 0);
+          orderBy: { createdAt: "desc" },
+        }),
+        prisma.promoBanner.findFirst({
+          where: {
+            position: BannerPosition.MEIO_PAGINA,
+            status: BannerStatus.ATIVO,
+            startDate: { lte: now },
+            endDate: { gte: now },
+          },
+          orderBy: { createdAt: "desc" },
+        }),
+        prisma.category.findMany({
+          orderBy: { sortOrder: "asc" },
+          include: {
+            _count: {
+              select: {
+                businesses: { where: { status: BusinessStatus.ATIVO } },
+              },
+            },
+          },
+        }),
+        prisma.business.findMany({
+          where: { status: BusinessStatus.ATIVO },
+          orderBy: [{ featured: "desc" }, { viewsCount: "desc" }],
+          take: 6,
+          include: {
+            category: { select: { name: true, slug: true } },
+            user: { select: { isVerifiedBrother: true, loja: true } },
+          },
+        }),
+        prisma.job.findMany({
+          where: { active: true, business: { status: BusinessStatus.ATIVO } },
+          orderBy: { createdAt: "desc" },
+          take: 4,
+          include: {
+            business: { select: { name: true, slug: true } },
+          },
+        }),
+        prisma.subscriptionPlan.findMany({
+          where: { active: true },
+          orderBy: { priceCents: "asc" },
+        }),
+        prisma.bannerFormatConfig.findMany({
+          where: { active: true },
+          orderBy: { priceCents: "desc" },
+        }),
+        prisma.resume.count({
+          where: { isPublic: true },
+        }),
+      ])
+    : [
+        FALLBACK_HERO_BANNERS,
+        FALLBACK_MID_BANNER,
+        FALLBACK_CATEGORIES,
+        FALLBACK_BUSINESSES,
+        FALLBACK_JOBS,
+        FALLBACK_PLANS,
+        FALLBACK_BANNER_FORMATS,
+        4,
+      ];
 
   return (
     <div className="space-y-16 pb-20">

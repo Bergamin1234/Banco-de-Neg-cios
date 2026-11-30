@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Building2, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { FALLBACK_JOBS, hasDatabaseUrl } from "@/lib/demo-fallback";
 import { auth } from "@/auth";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,10 +19,12 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const job = await prisma.job.findUnique({
-    where: { id },
-    include: { business: { select: { name: true } } },
-  });
+  const job = hasDatabaseUrl()
+    ? await prisma.job.findUnique({
+        where: { id },
+        include: { business: { select: { name: true } } },
+      })
+    : FALLBACK_JOBS.find((j) => j.id === id);
 
   if (!job) return { title: "Vaga não encontrada" };
 
@@ -51,41 +54,45 @@ export default async function VagaDetalhePage({
   const { id } = await params;
   const session = await auth();
 
-  const job = await prisma.job.findUnique({
-    where: { id },
-    include: {
-      business: {
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          logoUrl: true,
-          city: true,
-          state: true,
-        },
-      },
-    },
-  });
-
-  if (!job) notFound();
-
-  const userResume = session?.user
-    ? await prisma.resume.findUnique({
-        where: { userId: session.user.id },
-        select: { id: true },
-      })
-    : null;
-
-  const existingApp = userResume
-    ? await prisma.jobApplication.findUnique({
-        where: {
-          jobId_resumeId: {
-            jobId: job.id,
-            resumeId: userResume.id,
+  const job = hasDatabaseUrl()
+    ? await prisma.job.findUnique({
+        where: { id },
+        include: {
+          business: {
+            select: {
+              id: true,
+              name: true,
+              slug: true,
+              logoUrl: true,
+              city: true,
+              state: true,
+            },
           },
         },
       })
-    : null;
+    : FALLBACK_JOBS.find((j) => j.id === id);
+
+  if (!job) notFound();
+
+  const userResume =
+    session?.user && hasDatabaseUrl()
+      ? await prisma.resume.findUnique({
+          where: { userId: session.user.id },
+          select: { id: true },
+        })
+      : null;
+
+  const existingApp =
+    userResume && hasDatabaseUrl()
+      ? await prisma.jobApplication.findUnique({
+          where: {
+            jobId_resumeId: {
+              jobId: job.id,
+              resumeId: userResume.id,
+            },
+          },
+        })
+      : null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">

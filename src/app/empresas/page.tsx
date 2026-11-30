@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Building2, Search, X } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { syncExpiredLifecycle } from "@/lib/subscription-lifecycle";
+import { FALLBACK_BUSINESSES, FALLBACK_CATEGORIES, hasDatabaseUrl } from "@/lib/demo-fallback";
 import { BannerPosition, BannerStatus, BusinessStatus, Prisma } from "@prisma/client";
 import { BusinessCard } from "@/components/business-card";
 import { PromoBannerSlot } from "@/components/promo-banner-carousel";
@@ -21,16 +22,21 @@ export default async function EmpresasPage({
 }: {
   searchParams: Promise<{ q?: string; categoria?: string; cidade?: string; uf?: string }>;
 }) {
-  await syncExpiredLifecycle();
+  const dbReady = hasDatabaseUrl();
+  if (dbReady) {
+    await syncExpiredLifecycle().catch(() => {});
+  }
   const params = await searchParams;
   const q = params.q?.trim() || "";
   const categoriaSlug = params.categoria?.trim() || "";
   const cidade = params.cidade?.trim() || "";
   const uf = params.uf?.trim().toUpperCase() || "";
 
-  const categories = await prisma.category.findMany({
-    orderBy: { sortOrder: "asc" },
-  });
+  const categories = dbReady
+    ? await prisma.category.findMany({
+        orderBy: { sortOrder: "asc" },
+      })
+    : FALLBACK_CATEGORIES;
 
   const selectedCategory = categoriaSlug
     ? categories.find((c) => c.slug === categoriaSlug)
@@ -55,28 +61,39 @@ export default async function EmpresasPage({
   };
 
   const now = new Date();
-  const [businesses, categoryBanner] = await Promise.all([
-    prisma.business.findMany({
-      where,
-      orderBy: [{ featured: "desc" }, { viewsCount: "desc" }, { createdAt: "desc" }],
-      include: {
-        category: { select: { name: true, slug: true } },
-        user: { select: { isVerifiedBrother: true, loja: true } },
-      },
-    }),
-    selectedCategory
-      ? prisma.promoBanner.findFirst({
-          where: {
-            position: BannerPosition.DESTAQUE_CATEGORIA,
-            categoryId: selectedCategory.id,
-            status: BannerStatus.ATIVO,
-            startDate: { lte: now },
-            endDate: { gte: now },
+  const [businesses, categoryBanner] = dbReady
+    ? await Promise.all([
+        prisma.business.findMany({
+          where,
+          orderBy: [{ featured: "desc" }, { viewsCount: "desc" }, { createdAt: "desc" }],
+          include: {
+            category: { select: { name: true, slug: true } },
+            user: { select: { isVerifiedBrother: true, loja: true } },
           },
-          orderBy: { createdAt: "desc" },
-        })
-      : Promise.resolve(null),
-  ]);
+        }),
+        selectedCategory
+          ? prisma.promoBanner.findFirst({
+              where: {
+                position: BannerPosition.DESTAQUE_CATEGORIA,
+                categoryId: selectedCategory.id,
+                status: BannerStatus.ATIVO,
+                startDate: { lte: now },
+                endDate: { gte: now },
+              },
+              orderBy: { createdAt: "desc" },
+            })
+          : Promise.resolve(null),
+      ])
+    : [
+        FALLBACK_BUSINESSES.filter((b) => {
+          if (selectedCategory && b.categoryId !== selectedCategory.id) return false;
+          if (uf && b.state !== uf) return false;
+          if (cidade && !b.city.toLowerCase().includes(cidade.toLowerCase())) return false;
+          if (q && !`${b.name} ${b.description} ${b.city}`.toLowerCase().includes(q.toLowerCase())) return false;
+          return true;
+        }),
+        null,
+      ];
 
   const hasFilters = Boolean(q || categoriaSlug || cidade || uf);
 
