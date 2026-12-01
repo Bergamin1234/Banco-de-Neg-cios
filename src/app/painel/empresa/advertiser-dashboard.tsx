@@ -421,7 +421,7 @@ export function AdvertiserDashboard({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2544]">
               Painel do Anunciante
             </h1>
             {statusInfo && <Badge variant={statusInfo.variant}>{statusInfo.label}</Badge>}
@@ -449,7 +449,7 @@ export function AdvertiserDashboard({
       {/* Feedback Global */}
       {feedback && (
         <div
-          className={`rounded-xl border p-4 text-sm font-medium ${
+          className={`rounded-[4px] border p-4 text-sm font-medium ${
             feedback.type === "ok"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800"
               : "border-red-200 bg-red-50 text-red-700"
@@ -478,7 +478,7 @@ export function AdvertiserDashboard({
                 <img
                   src={activePixPayment.pixQrCode}
                   alt="QR Code PIX"
-                  className="h-52 w-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xs"
+                  className="h-52 w-auto rounded-[4px] border border-slate-200 bg-white p-2 shadow-xs"
                 />
               </div>
             )}
@@ -505,7 +505,7 @@ export function AdvertiserDashboard({
               )}
 
               {isMockPaymentMode && (
-                <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="rounded-[4px] border border-emerald-300 bg-emerald-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="text-xs text-emerald-900">
                     <strong>Ambiente de Homologação / Testes (Mock PIX):</strong> aprove este pagamento com 1 clique para testar a ativação automática imediata.
                   </div>
@@ -532,7 +532,7 @@ export function AdvertiserDashboard({
             <CardContent className="p-5 flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-slate-500">Visitas ao Perfil</p>
-                <p className="text-2xl font-extrabold text-[#0F2544] mt-1">{business.viewsCount}</p>
+                <p className="text-2xl font-bold text-[#0F2544] mt-1">{business.viewsCount}</p>
               </div>
               <Eye className="h-8 w-8 text-slate-300" />
             </CardContent>
@@ -542,7 +542,7 @@ export function AdvertiserDashboard({
             <CardContent className="p-5 flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-slate-500">Cliques no WhatsApp</p>
-                <p className="text-2xl font-extrabold text-emerald-600 mt-1">
+                <p className="text-2xl font-bold text-emerald-600 mt-1">
                   {business.whatsappClicks}
                 </p>
               </div>
@@ -554,7 +554,7 @@ export function AdvertiserDashboard({
             <CardContent className="p-5 flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-slate-500">Cliques no Instagram</p>
-                <p className="text-2xl font-extrabold text-pink-600 mt-1">
+                <p className="text-2xl font-bold text-pink-600 mt-1">
                   {business.instagramClicks}
                 </p>
               </div>
@@ -629,7 +629,7 @@ export function AdvertiserDashboard({
                     <select
                       value={profile.categoryId}
                       onChange={(e) => setProfile({ ...profile, categoryId: e.target.value })}
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                     >
                       {categories.map((cat) => (
                         <option key={cat.id} value={cat.id}>
@@ -731,7 +731,7 @@ export function AdvertiserDashboard({
                     <select
                       value={profile.state}
                       onChange={(e) => setProfile({ ...profile, state: e.target.value })}
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-2 text-sm"
                     >
                       {BRAZILIAN_STATES.map((uf) => (
                         <option key={uf} value={uf}>
@@ -744,7 +744,7 @@ export function AdvertiserDashboard({
 
                 {/* Upload de Logo, Capa e Galeria */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                  <div className="rounded-xl border border-slate-200 p-4 space-y-3">
+                  <div className="rounded-[4px] border border-slate-200 p-4 space-y-3">
                     <Label>Logo da Empresa (JPG, PNG, WEBP)</Label>
                     <div className="flex items-center gap-3">
                       {profile.logoUrl && (
@@ -752,10 +752,10 @@ export function AdvertiserDashboard({
                         <img
                           src={profile.logoUrl}
                           alt="Logo"
-                          className="h-14 w-14 rounded-xl object-cover border border-slate-200 bg-[#0F2544]"
+                          className="h-14 w-14 rounded-[4px] object-cover border border-slate-200 bg-[#0F2544]"
                         />
                       )}
-                      <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                      <label className="inline-flex items-center gap-2 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
                         <Upload className="h-4 w-4" />
                         <span>{uploadingField === "logo" ? "Enviando..." : "Enviar Logo"}</span>
                         <input
@@ -775,7 +775,7 @@ export function AdvertiserDashboard({
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 p-4 space-y-3">
+                  <div className="rounded-[4px] border border-slate-200 p-4 space-y-3">
                     <Label>Galeria de Produtos / Serviços ({profile.galleryUrls.length} fotos)</Label>
                     <div className="flex flex-wrap items-center gap-2">
                       {profile.galleryUrls.map((url, idx) => (
@@ -784,7 +784,7 @@ export function AdvertiserDashboard({
                           <img
                             src={url}
                             alt="Galeria"
-                            className="h-14 w-14 rounded-lg object-cover border border-slate-200"
+                            className="h-14 w-14 rounded-[4px] object-cover border border-slate-200"
                           />
                           <button
                             type="button"
@@ -802,7 +802,7 @@ export function AdvertiserDashboard({
                         </div>
                       ))}
 
-                      <label className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                      <label className="inline-flex items-center gap-1.5 rounded-[4px] border border-dashed border-slate-300 px-3 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
                         <Upload className="h-4 w-4" />
                         <span>{uploadingField === "gallery" ? "Enviando..." : "+ Foto"}</span>
                         <input
@@ -826,7 +826,7 @@ export function AdvertiserDashboard({
                 </div>
 
                 {/* Dados Fraternos */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-slate-50 p-4 border border-slate-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-[4px] bg-slate-50 p-4 border border-slate-200">
                   <div className="space-y-1.5">
                     <Label>Loja Maçônica (Opcional / Validação)</Label>
                     <Input
@@ -870,7 +870,7 @@ export function AdvertiserDashboard({
                     </div>
                     <CardDescription>{plan.description}</CardDescription>
                     <div className="pt-2">
-                      <span className="text-3xl font-extrabold text-[#0F2544]">
+                      <span className="text-3xl font-bold text-[#0F2544]">
                         {formatCentsBRL(plan.priceCents)}
                       </span>
                       <span className="text-sm text-slate-500">
@@ -990,7 +990,7 @@ export function AdvertiserDashboard({
                           position: e.target.value as BannerPosition,
                         })
                       }
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                     >
                       {bannerFormats.map((fmt) => (
                         <option key={fmt.position} value={fmt.position}>
@@ -1008,7 +1008,7 @@ export function AdvertiserDashboard({
                         onChange={(e) =>
                           setBannerForm({ ...bannerForm, categoryId: e.target.value })
                         }
-                        className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                        className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                       >
                         {categories.map((cat) => (
                           <option key={cat.id} value={cat.id}>
@@ -1073,7 +1073,7 @@ export function AdvertiserDashboard({
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 p-4 space-y-2">
+                <div className="rounded-[4px] border border-slate-200 p-4 space-y-2">
                   <Label>Arte do Banner *</Label>
                   <div className="flex flex-wrap items-center gap-3">
                     {bannerForm.imageUrl && (
@@ -1081,10 +1081,10 @@ export function AdvertiserDashboard({
                       <img
                         src={bannerForm.imageUrl}
                         alt="Preview Banner"
-                        className="h-16 w-40 rounded-lg object-cover border border-slate-200"
+                        className="h-16 w-40 rounded-[4px] object-cover border border-slate-200"
                       />
                     )}
-                    <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                    <label className="inline-flex items-center gap-2 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
                       <Upload className="h-4 w-4" />
                       <span>
                         {uploadingField === "banner" ? "Enviando..." : "Fazer Upload da Arte"}
@@ -1192,7 +1192,7 @@ export function AdvertiserDashboard({
                     <select
                       value={jobForm.area}
                       onChange={(e) => setJobForm({ ...jobForm, area: e.target.value })}
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                     >
                       {CAREER_AREAS.map((area) => (
                         <option key={area} value={area}>
@@ -1211,7 +1211,7 @@ export function AdvertiserDashboard({
                       onChange={(e) =>
                         setJobForm({ ...jobForm, workModel: e.target.value as WorkModel })
                       }
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                     >
                       {Object.entries(WORK_MODEL_LABELS).map(([k, v]) => (
                         <option key={k} value={k}>
@@ -1228,7 +1228,7 @@ export function AdvertiserDashboard({
                       onChange={(e) =>
                         setJobForm({ ...jobForm, contractType: e.target.value as ContractType })
                       }
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                     >
                       {Object.entries(CONTRACT_TYPE_LABELS).map(([k, v]) => (
                         <option key={k} value={k}>
@@ -1261,7 +1261,7 @@ export function AdvertiserDashboard({
                     <select
                       value={jobForm.state}
                       onChange={(e) => setJobForm({ ...jobForm, state: e.target.value })}
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-2 text-sm"
                     >
                       {BRAZILIAN_STATES.map((uf) => (
                         <option key={uf} value={uf}>

@@ -69,33 +69,34 @@ function LoginContent() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F2544] text-[#C9A227] shadow-md">
-            <Compass className="h-6 w-6" />
+    <div className="min-h-[calc(100vh-180px)] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md space-y-5">
+        <div className="border-l-4 border-[#C9A227] pl-4 space-y-1">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+            <Compass className="h-4 w-4 text-[#0F2544]" />
+            <span>Acesso Identificado</span>
           </div>
-          <h1 className="text-2xl font-bold text-[#0F2544]">Acessar Banco de Negócios</h1>
+          <h1 className="text-2xl font-bold text-[#0F2544]">Entrar no Banco de Negócios</h1>
           <p className="text-sm text-slate-600">
-            Gerencie sua empresa, assinatura, banners ou currículo gratuito
+            Acesse seu painel de empresa, currículo gratuito ou administração.
           </p>
         </div>
 
         {registered && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800 font-medium">
-            Conta criada com sucesso! Faça login abaixo para acessar seu painel.
+          <div className="rounded-[4px] border border-emerald-700/30 bg-emerald-50 p-3.5 text-sm text-emerald-900 font-medium">
+            Conta criada com sucesso. Informe suas credenciais abaixo para acessar o sistema.
           </div>
         )}
 
-        <Card>
-          <CardHeader className="pb-4">
-            <CardTitle className="text-lg">Login Institucional</CardTitle>
+        <Card className="border-t-4 border-t-[#0F2544]">
+          <CardHeader className="bg-[#F8FAFC]">
+            <CardTitle className="text-base">Credenciais de Acesso</CardTitle>
             <CardDescription>Informe seu e-mail e senha cadastrados</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               {serverError && (
-                <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
+                <div className="flex items-center gap-2 rounded-[4px] border border-red-700/30 bg-red-50 p-3 text-xs font-medium text-red-800">
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{serverError}</span>
                 </div>
@@ -140,9 +141,9 @@ function LoginContent() {
               </Button>
             </form>
 
-            <div className="mt-5 text-center text-sm text-slate-600">
-              Ainda não tem cadastro?{" "}
-              <Link href="/cadastro" className="font-semibold text-[#0F2544] hover:underline">
+            <div className="mt-5 pt-4 border-t border-slate-200 text-center text-sm text-slate-600">
+              Ainda não possui cadastro?{" "}
+              <Link href="/cadastro" className="font-bold text-[#0F2544] hover:underline">
                 Criar conta agora
               </Link>
             </div>

@@ -111,30 +111,30 @@ export function RegisterForm({
   }
 
   return (
-    <Card className="w-full max-w-2xl mx-auto">
+    <Card className="w-full max-w-2xl mx-auto border-t-4 border-t-[#0F2544]">
       <CardHeader>
-        <CardTitle className="text-xl">Criar Conta no Banco de Negócios</CardTitle>
+        <CardTitle className="text-lg">Cadastro no Portal Banco de Negócios</CardTitle>
         <CardDescription>
-          Escolha seu perfil de acesso abaixo para começar
+          Selecione o perfil de acesso desejado para iniciar
         </CardDescription>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
           <button
             type="button"
             onClick={() => switchType("EMPRESA")}
-            className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer ${
+            className={`flex items-start gap-3 rounded-[4px] border p-3.5 text-left transition-colors cursor-pointer ${
               accountType === "EMPRESA"
-                ? "border-[#0F2544] bg-[#0F2544]/5 ring-2 ring-[#0F2544]/20"
-                : "border-slate-200 hover:bg-slate-50"
+                ? "border-[#0F2544] border-l-4 bg-[#EEF2F6]/80"
+                : "border-slate-300 hover:bg-slate-50"
             }`}
           >
             <Building2 className="h-5 w-5 text-[#0F2544] shrink-0 mt-0.5" />
             <div>
-              <div className="font-semibold text-sm text-[#0F2544]">
+              <div className="font-bold text-sm text-[#0F2544]">
                 Irmão Empreendedor / Empresa
               </div>
               <div className="text-xs text-slate-600 mt-0.5">
-                Anuncie sua empresa (R$ 20/mês ou R$ 200/ano), banners e publique vagas grátis.
+                Planos de R$ 20,00/mês ou R$ 200,00/ano, banners e vagas gratuitas.
               </div>
             </div>
           </button>
@@ -142,16 +142,16 @@ export function RegisterForm({
           <button
             type="button"
             onClick={() => switchType("CANDIDATO")}
-            className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer ${
+            className={`flex items-start gap-3 rounded-[4px] border p-3.5 text-left transition-colors cursor-pointer ${
               accountType === "CANDIDATO"
-                ? "border-[#0F2544] bg-[#0F2544]/5 ring-2 ring-[#0F2544]/20"
-                : "border-slate-200 hover:bg-slate-50"
+                ? "border-[#0F2544] border-l-4 bg-[#EEF2F6]/80"
+                : "border-slate-300 hover:bg-slate-50"
             }`}
           >
             <FileUser className="h-5 w-5 text-[#0F766E] shrink-0 mt-0.5" />
             <div>
-              <div className="font-semibold text-sm text-[#0F2544]">
-                Candidato / Currículo (100% Grátis)
+              <div className="font-bold text-sm text-[#0F2544]">
+                Candidato / Currículo (Gratuito)
               </div>
               <div className="text-xs text-slate-600 mt-0.5">
                 Para Maçons, DeMolays, Filhas de Jó (FDJ) e Comunidade em Geral.
@@ -164,7 +164,7 @@ export function RegisterForm({
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {serverError && (
-            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
+            <div className="flex items-center gap-2 rounded-[4px] border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{serverError}</span>
             </div>
@@ -199,7 +199,7 @@ export function RegisterForm({
           </div>
 
           {/* Dados Fraternos (obrigatórios/validáveis para anunciante ou opcionais para Irmão candidato) */}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div className="rounded-[4px] border border-slate-200 bg-slate-50/70 p-4 space-y-3">
             <div className="text-xs font-semibold uppercase tracking-wider text-[#0F2544]">
               {accountType === "EMPRESA"
                 ? "Identificação Fraterna (Para Validação Administrativa)"
@@ -222,7 +222,7 @@ export function RegisterForm({
           </div>
 
           {accountType === "EMPRESA" && (
-            <div className="rounded-xl border border-[#C9A227]/40 bg-[#C9A227]/5 p-4 space-y-4">
+            <div className="rounded-[4px] border border-[#C9A227]/40 bg-[#C9A227]/5 p-4 space-y-4">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F2544]">
                 <CheckCircle2 className="h-4 w-4 text-[#C9A227]" />
                 <span>Pré-Cadastro Rápido da Empresa</span>
@@ -241,7 +241,7 @@ export function RegisterForm({
                   <Label htmlFor="categoryId">Categoria Principal</Label>
                   <select
                     id="categoryId"
-                    className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2544]"
+                    className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2544]"
                     {...register("categoryId")}
                   >
                     {categories.map((cat) => (
@@ -262,7 +262,7 @@ export function RegisterForm({
                   <Label htmlFor="state">UF</Label>
                   <select
                     id="state"
-                    className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
                     {...register("state")}
                   >
                     {BRAZILIAN_STATES.map((uf) => (

@@ -124,16 +124,16 @@ export default async function VagaDetalhePage({
                   <img
                     src={job.business.logoUrl}
                     alt={job.business.name}
-                    className="h-16 w-16 rounded-2xl object-cover border border-slate-200 bg-[#0F2544]"
+                    className="h-16 w-16 rounded-[4px] object-cover border border-slate-200 bg-[#0F2544]"
                   />
                 ) : (
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0F2544] text-[#C9A227]">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-[4px] bg-[#0F2544] text-[#C9A227]">
                     <Building2 className="h-7 w-7" />
                   </div>
                 )}
 
                 <div className="space-y-1.5">
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2544]">
                     {job.title}
                   </h1>
                   <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">

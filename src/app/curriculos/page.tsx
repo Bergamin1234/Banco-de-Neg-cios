@@ -15,6 +15,7 @@ import { Prisma, ResumeAffiliation } from "@prisma/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageBreadcrumb } from "@/components/layout/breadcrumb";
 import { AFFILIATION_CONFIG, BRAZILIAN_STATES, CAREER_AREAS } from "@/lib/constants";
 import { buildWhatsAppLink } from "@/lib/utils";
 
@@ -81,16 +82,18 @@ export default async function CurriculosPage({
   const hasFilters = Boolean(q || validAffiliation || area || cidade || uf);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
-            Banco de Currículos & Talentos
-          </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Encontre profissionais qualificados filtrando por selo de vínculo, área e localização.
-          </p>
-        </div>
+    <div>
+      <PageBreadcrumb items={[{ label: "Banco de Currículos" }]} />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 section-heading">
+          <div>
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0F2544]">
+              Banco de Currículos & Talentos
+            </h1>
+            <p className="text-sm text-slate-600 mt-0.5">
+              Consulte profissionais cadastrados filtrando por vínculo institucional, área e localização.
+            </p>
+          </div>
 
         <div className="flex flex-wrap gap-1.5">
           {(Object.keys(AFFILIATION_CONFIG) as ResumeAffiliation[]).map((affKey) => {
@@ -119,7 +122,7 @@ export default async function CurriculosPage({
       <form
         action="/curriculos"
         method="GET"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 rounded-[4px] border border-slate-200 bg-white p-4 shadow-xs"
       >
         <div className="lg:col-span-3 relative">
           <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
@@ -128,7 +131,7 @@ export default async function CurriculosPage({
             name="q"
             defaultValue={q}
             placeholder="Cargo, habilidade ou palavra-chave..."
-            className="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm"
+            className="h-10 w-full rounded-[4px] border border-slate-300 pl-9 pr-3 text-sm"
           />
         </div>
 
@@ -136,7 +139,7 @@ export default async function CurriculosPage({
           <select
             name="vinculo"
             defaultValue={validAffiliation || ""}
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
           >
             <option value="">Todos os Vínculos</option>
             {(Object.keys(AFFILIATION_CONFIG) as ResumeAffiliation[]).map((k) => (
@@ -151,7 +154,7 @@ export default async function CurriculosPage({
           <select
             name="area"
             defaultValue={area}
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
           >
             <option value="">Todas as Áreas</option>
             {CAREER_AREAS.map((a) => (
@@ -168,12 +171,12 @@ export default async function CurriculosPage({
             name="cidade"
             defaultValue={cidade}
             placeholder="Cidade"
-            className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
+            className="h-10 w-full rounded-[4px] border border-slate-300 px-3 text-sm"
           />
           <select
             name="uf"
             defaultValue={uf}
-            className="h-10 w-20 rounded-lg border border-slate-300 bg-white px-2 text-sm"
+            className="h-10 w-20 rounded-[4px] border border-slate-300 bg-white px-2 text-sm"
           >
             <option value="">UF</option>
             {BRAZILIAN_STATES.map((s) => (
@@ -200,7 +203,7 @@ export default async function CurriculosPage({
 
       {/* Listagem de Currículos */}
       {resumes.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
+        <div className="rounded-[4px] border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
           <FileUser className="h-10 w-10 text-slate-400 mx-auto" />
           <h2 className="text-lg font-bold text-[#0F2544]">
             Nenhum currículo público encontrado para esta combinação de filtros
@@ -264,7 +267,7 @@ export default async function CurriculosPage({
                   <p className="text-sm text-slate-600 leading-relaxed">{cv.summary}</p>
 
                   {cv.experiences && (
-                    <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-700 whitespace-pre-line">
+                    <div className="rounded-[4px] bg-slate-50 p-3 text-xs text-slate-700 whitespace-pre-line">
                       <strong className="block text-[#0F2544] mb-1">Experiência Relevante:</strong>
                       {cv.experiences}
                     </div>
@@ -315,6 +318,7 @@ export default async function CurriculosPage({
           })}
         </div>
       )}
+      </div>
     </div>
   );
 }

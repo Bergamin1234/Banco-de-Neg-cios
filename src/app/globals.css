@@ -1,32 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8FAFC;
-  --foreground: #0F172A;
+  /* Paleta Institucional Formal (Inspiração DSGov / Portal Corporativo) */
+  --background: #F4F6F9;
+  --foreground: #111827;
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #111827;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
+  --popover-foreground: #111827;
   --primary: #0F2544;
   --primary-foreground: #FFFFFF;
-  --secondary: #F1F5F9;
+  --secondary: #E8EEF5;
   --secondary-foreground: #0F2544;
-  --muted: #F1F5F9;
-  --muted-foreground: #64748B;
+  --muted: #EEF2F6;
+  --muted-foreground: #475569;
   --accent: #C9A227;
   --accent-foreground: #0F2544;
-  --destructive: #DC2626;
+  --destructive: #B91C1C;
   --destructive-foreground: #FFFFFF;
-  --border: #E2E8F0;
-  --input: #E2E8F0;
+  --border: #CBD5E1;
+  --input: #94A3B8;
   --ring: #0F2544;
-  --radius: 0.625rem;
+  --radius: 0.25rem;
 
-  /* Brand & Affiliation Tokens */
+  /* Tokens de Marca e Vínculos */
   --brand-navy: #0F2544;
+  --brand-navy-dark: #09172B;
   --brand-navy-light: #1B3B6B;
   --brand-gold: #C9A227;
-  --brand-gold-light: #E5C148;
+  --brand-gold-dark: #9A7812;
   --badge-macom: #0F2544;
   --badge-demolay: #8B1E24;
   --badge-fdj: #5B2C6F;
@@ -56,7 +58,6 @@
   --color-navy: var(--brand-navy);
   --color-navy-light: var(--brand-navy-light);
   --color-gold: var(--brand-gold);
-  --color-gold-light: var(--brand-gold-light);
 }
 
 * {
@@ -66,17 +67,28 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Rawline", "Public Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom utility classes for institutional gradients */
+/* Cabeçalho institucional sóbrio sem gradientes artificiais */
 .bg-institutional-gradient {
-  background: linear-gradient(135deg, #09172B 0%, #0F2544 55%, #193B68 100%);
+  background-color: #0F2544;
 }
 
-.text-gold-gradient {
-  background: linear-gradient(135deg, #DFBE4B 0%, #C9A227 60%, #A98518 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Título de seção padrão portal oficial */
+.section-heading {
+  position: relative;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid #CBD5E1;
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 3px;
+  background-color: #C9A227;
 }

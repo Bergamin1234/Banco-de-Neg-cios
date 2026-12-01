@@ -3,22 +3,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors",
+  "inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-colors",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-[#0F2544] text-white",
-        gold: "border-transparent bg-[#C9A227]/15 text-[#8A6D14] border-[#C9A227]/40",
-        secondary: "border-transparent bg-slate-100 text-slate-800",
-        success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-        warning: "border-amber-200 bg-amber-50 text-amber-800",
-        destructive: "border-red-200 bg-red-50 text-red-800",
+        default: "border-[#0F2544] bg-[#0F2544] text-white",
+        gold: "border-[#C9A227] bg-[#FDF8E7] text-[#785B0A]",
+        secondary: "border-slate-300 bg-[#EEF2F6] text-[#0F2544]",
+        success: "border-emerald-700/30 bg-emerald-50 text-emerald-900",
+        warning: "border-amber-700/30 bg-amber-50 text-amber-900",
+        destructive: "border-red-700/30 bg-red-50 text-red-900",
         outline: "border-slate-300 text-slate-700 bg-white",
-        // Vínculos (Currículos)
-        macom: "border-transparent bg-[#0F2544] text-white",
-        demolay: "border-transparent bg-[#8B1E24] text-white",
-        fdj: "border-transparent bg-[#5B2C6F] text-white",
-        comunidade: "border-transparent bg-[#0F766E] text-white",
+        // Vínculos Institucionais (Currículos)
+        macom: "border-[#0F2544] bg-[#0F2544] text-white",
+        demolay: "border-[#8B1E24] bg-[#8B1E24] text-white",
+        fdj: "border-[#5B2C6F] bg-[#5B2C6F] text-white",
+        comunidade: "border-[#0F766E] bg-[#0F766E] text-white",
       },
     },
     defaultVariants: {

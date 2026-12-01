@@ -193,7 +193,7 @@ export function ResumeDashboard({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2544]">
               Meu Currículo Gratuito
             </h1>
             <Badge variant={AFFILIATION_CONFIG[form.affiliation].badgeVariant}>
@@ -222,7 +222,7 @@ export function ResumeDashboard({
 
       {feedback && (
         <div
-          className={`rounded-xl border p-4 text-sm font-medium ${
+          className={`rounded-[4px] border p-4 text-sm font-medium ${
             feedback.type === "ok"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800"
               : "border-red-200 bg-red-50 text-red-700"
@@ -250,7 +250,7 @@ export function ResumeDashboard({
                   key={key}
                   type="button"
                   onClick={() => setForm({ ...form, affiliation: key })}
-                  className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                  className={`rounded-[4px] border p-3.5 text-left transition-all cursor-pointer ${
                     selected
                       ? "border-[#0F2544] bg-[#0F2544]/5 ring-2 ring-[#0F2544]/20"
                       : "border-slate-200 hover:bg-slate-50"
@@ -299,7 +299,7 @@ export function ResumeDashboard({
                 <select
                   value={form.area}
                   onChange={(e) => setForm({ ...form, area: e.target.value })}
-                  className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                 >
                   {CAREER_AREAS.map((area) => (
                     <option key={area} value={area}>
@@ -323,7 +323,7 @@ export function ResumeDashboard({
                 <select
                   value={form.state}
                   onChange={(e) => setForm({ ...form, state: e.target.value })}
-                  className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm"
+                  className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-2 text-sm"
                 >
                   {BRAZILIAN_STATES.map((uf) => (
                     <option key={uf} value={uf}>
@@ -397,10 +397,10 @@ export function ResumeDashboard({
 
             {/* Uploads: Foto + Currículo PDF */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              <div className="rounded-xl border border-slate-200 p-4 space-y-2">
+              <div className="rounded-[4px] border border-slate-200 p-4 space-y-2">
                 <Label>Currículo em PDF (Máx. 8 MB)</Label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                  <label className="inline-flex items-center gap-2 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
                     <Upload className="h-4 w-4 text-[#0F2544]" />
                     <span>{uploadingPdf ? "Enviando PDF..." : "Enviar Arquivo PDF"}</span>
                     <input
@@ -431,7 +431,7 @@ export function ResumeDashboard({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 p-4 space-y-2">
+              <div className="rounded-[4px] border border-slate-200 p-4 space-y-2">
                 <Label>Foto de Perfil (Opcional)</Label>
                 <div className="flex items-center gap-3">
                   {form.photoUrl && (
@@ -442,7 +442,7 @@ export function ResumeDashboard({
                       className="h-12 w-12 rounded-full object-cover border border-slate-200"
                     />
                   )}
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                  <label className="inline-flex items-center gap-2 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
                     <Upload className="h-4 w-4" />
                     <span>{uploadingPhoto ? "Enviando..." : "Enviar Foto"}</span>
                     <input
@@ -521,7 +521,7 @@ export function ResumeDashboard({
             </div>
 
             {confirmDeleteOpen && (
-              <div className="rounded-xl border border-red-300 bg-red-50 p-4 space-y-3">
+              <div className="rounded-[4px] border border-red-300 bg-red-50 p-4 space-y-3">
                 <div className="flex items-start gap-2 text-sm text-red-800">
                   <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
                   <div>
@@ -571,7 +571,7 @@ export function ResumeDashboard({
               {applications.map((app) => (
                 <div
                   key={app.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-200 p-4"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-[4px] border border-slate-200 p-4"
                 >
                   <div>
                     <Link

@@ -365,7 +365,7 @@ export function SocialCardGenerator({
             <div className="space-y-1.5">
               <Label>Selecionar Empresa Cadastrada</Label>
               <select
-                className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                 onChange={(e) => {
                   const found = businessesList.find((b) => b.id === e.target.value);
                   if (found) {
@@ -392,7 +392,7 @@ export function SocialCardGenerator({
               <button
                 type="button"
                 onClick={() => setFormat("FEED")}
-                className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 rounded-[4px] border p-3 text-sm font-semibold transition-all cursor-pointer ${
                   format === "FEED"
                     ? "border-[#0F2544] bg-[#0F2544] text-white"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -405,7 +405,7 @@ export function SocialCardGenerator({
               <button
                 type="button"
                 onClick={() => setFormat("STORIES")}
-                className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 rounded-[4px] border p-3 text-sm font-semibold transition-all cursor-pointer ${
                   format === "STORIES"
                     ? "border-[#0F2544] bg-[#0F2544] text-white"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -422,7 +422,7 @@ export function SocialCardGenerator({
             <select
               value={themeKey}
               onChange={(e) => setThemeKey(e.target.value as CardTheme)}
-              className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+              className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
             >
               {Object.entries(THEMES).map(([k, v]) => (
                 <option key={k} value={k}>
@@ -458,7 +458,7 @@ export function SocialCardGenerator({
             </Button>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <div className="rounded-[4px] border border-slate-200 bg-slate-50 p-4 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase text-slate-500">
                 Legenda Pronta para Copiar
@@ -484,13 +484,13 @@ export function SocialCardGenerator({
         </div>
 
         {/* Pré-visualização em Tempo Real */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-100/80 p-6">
+        <div className="lg:col-span-6 flex flex-col items-center justify-center rounded-[4px] border border-slate-200 bg-slate-100/80 p-6">
           <div className="text-xs font-semibold text-slate-500 mb-3">
             Pré-visualização Oficial ({width}x{height}px)
           </div>
           <canvas
             ref={canvasRef}
-            className={`rounded-2xl shadow-xl border border-slate-300 bg-[#0F2544] ${
+            className={`rounded-[4px] shadow-xs border border-slate-300 bg-[#0F2544] ${
               format === "FEED" ? "w-full max-w-[380px] aspect-square" : "w-full max-w-[290px] aspect-[9/16]"
             }`}
           />

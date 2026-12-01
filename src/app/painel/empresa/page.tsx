@@ -5,6 +5,7 @@ import { syncExpiredLifecycle } from "@/lib/subscription-lifecycle";
 import { getPaymentProvider } from "@/lib/payments";
 import { SubscriptionStatus } from "@prisma/client";
 import { AdvertiserDashboard } from "./advertiser-dashboard";
+import { PageBreadcrumb } from "@/components/layout/breadcrumb";
 
 export const metadata = {
   title: "Painel do Anunciante",
@@ -89,7 +90,9 @@ export default async function PainelEmpresaPage() {
   const provider = getPaymentProvider();
 
   return (
-    <AdvertiserDashboard
+    <div>
+      <PageBreadcrumb items={[{ label: "Painel do Anunciante" }]} />
+      <AdvertiserDashboard
       user={{
         id: user.id,
         name: user.name,
@@ -149,6 +152,7 @@ export default async function PainelEmpresaPage() {
         createdAt: j.createdAt.toISOString(),
       }))}
       isMockPaymentMode={provider.name === "MOCK" || user.role === "ADMIN"}
-    />
+      />
+    </div>
   );
 }

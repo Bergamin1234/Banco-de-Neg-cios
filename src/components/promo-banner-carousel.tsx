@@ -65,27 +65,26 @@ export function HeroBannerCarousel({ banners }: { banners: PublicBannerItem[] })
   const primaryHref = resolveBannerHref(active);
 
   return (
-    <section className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6">
-      <div className="relative overflow-hidden rounded-2xl border border-[#C9A227]/30 bg-institutional-gradient shadow-md">
+    <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-[4px] border border-slate-300 border-l-4 border-l-[#C9A227] bg-[#0F2544]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="p-6 sm:p-10 lg:col-span-7 space-y-4 text-white">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#C9A227] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F2544]">
-              Destaque Patrocinado
+          <div className="p-6 sm:p-8 lg:col-span-7 space-y-3 text-white">
+            <div className="inline-block rounded-[3px] bg-[#C9A227] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#09172B]">
+              Anúncio em Destaque
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-snug">
               {active.title}
             </h2>
             {active.subtitle && (
-              <p className="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+              <p className="text-sm text-slate-200 max-w-xl leading-relaxed">
                 {active.subtitle}
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <Button
                 asChild
                 variant="gold"
-                size="lg"
                 onClick={() => trackBanner("BANNER_CLICK", active.id)}
               >
                 <a href={primaryHref} target="_blank" rel="noopener noreferrer">
@@ -107,7 +106,6 @@ export function HeroBannerCarousel({ banners }: { banners: PublicBannerItem[] })
                 <Button
                   asChild
                   variant="instagram"
-                  size="lg"
                   onClick={() => trackBanner("BANNER_CLICK", active.id)}
                 >
                   <a
@@ -123,7 +121,7 @@ export function HeroBannerCarousel({ banners }: { banners: PublicBannerItem[] })
             </div>
           </div>
 
-          <div className="lg:col-span-5 h-48 sm:h-64 lg:h-80 w-full relative bg-[#09172B]/50">
+          <div className="lg:col-span-5 h-48 sm:h-60 lg:h-72 w-full relative bg-[#09172B]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={active.imageUrl}
@@ -134,32 +132,22 @@ export function HeroBannerCarousel({ banners }: { banners: PublicBannerItem[] })
         </div>
 
         {banners.length > 1 && (
-          <div className="absolute bottom-3 right-4 flex items-center gap-2">
+          <div className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-[#09172B]/80 px-2 py-1 rounded-[4px] border border-white/15">
             <button
               type="button"
               onClick={() => setIndex((prev) => (prev - 1 + banners.length) % banners.length)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-[3px] text-white hover:bg-white/15 cursor-pointer"
               aria-label="Banner anterior"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <div className="flex items-center gap-1.5 px-1">
-              {banners.map((b, i) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    i === index ? "w-6 bg-[#C9A227]" : "w-2 bg-white/40"
-                  }`}
-                  aria-label={`Ir para banner ${i + 1}`}
-                />
-              ))}
-            </div>
+            <span className="text-xs font-semibold text-white px-1">
+              {index + 1} / {banners.length}
+            </span>
             <button
               type="button"
               onClick={() => setIndex((prev) => (prev + 1) % banners.length)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-[3px] text-white hover:bg-white/15 cursor-pointer"
               aria-label="Próximo banner"
             >
               <ChevronRight className="h-4 w-4" />
@@ -188,33 +176,31 @@ export function PromoBannerSlot({
   const href = resolveBannerHref(banner);
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-[#C9A227]/40 bg-institutional-gradient text-white shadow-sm">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 sm:p-8">
-        <div className="space-y-2 max-w-2xl">
-          <span className="inline-block rounded-full bg-[#C9A227]/20 border border-[#C9A227]/50 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#DFBE4B]">
+    <div className="rounded-[4px] overflow-hidden border border-slate-300 border-l-4 border-l-[#C9A227] bg-[#0F2544] text-white">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-5 p-6">
+        <div className="space-y-1.5 max-w-2xl">
+          <span className="inline-block rounded-[3px] bg-[#C9A227] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#09172B]">
             {label}
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold">{banner.title}</h3>
+          <h3 className="text-lg sm:text-xl font-bold">{banner.title}</h3>
           {banner.subtitle && <p className="text-sm text-slate-200">{banner.subtitle}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
           <Button
             asChild
             variant="gold"
-            size="lg"
             className="w-full sm:w-auto"
             onClick={() => trackBanner("BANNER_CLICK", banner.id)}
           >
             <a href={href} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-4 w-4" />
-              Aproveitar Condição
+              Acessar Oferta
             </a>
           </Button>
           {banner.instagramHandle && (
             <Button
               asChild
               variant="instagram"
-              size="lg"
               className="w-full sm:w-auto"
               onClick={() => trackBanner("BANNER_CLICK", banner.id)}
             >

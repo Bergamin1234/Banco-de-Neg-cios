@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { ResumeDashboard } from "./resume-dashboard";
+import { PageBreadcrumb } from "@/components/layout/breadcrumb";
 
 export const metadata = {
   title: "Meu Currículo Gratuito",
@@ -44,7 +45,9 @@ export default async function PainelCurriculoPage({
   const resume = user.resume;
 
   return (
-    <ResumeDashboard
+    <div>
+      <PageBreadcrumb items={[{ label: "Meu Currículo Gratuito" }]} />
+      <ResumeDashboard
       user={{ name: user.name, email: user.email, phone: user.phone }}
       initialResume={
         resume
@@ -70,6 +73,7 @@ export default async function PainelCurriculoPage({
         })) ?? []
       }
       restrictedNotice={params.aviso === "acesso-restrito"}
-    />
+      />
+    </div>
   );
 }

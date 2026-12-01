@@ -112,7 +112,7 @@ export default async function EmpresaDetalhePage({
       </div>
 
       {/* Header / Capa da Empresa */}
-      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-[4px] border border-slate-200 bg-white shadow-xs">
         <div className="h-44 sm:h-60 w-full bg-institutional-gradient relative">
           {business.coverUrl && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -131,10 +131,10 @@ export default async function EmpresaDetalhePage({
               <img
                 src={business.logoUrl}
                 alt={business.name}
-                className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl border-4 border-white bg-[#0F2544] object-cover shadow-md"
+                className="h-24 w-24 sm:h-28 sm:w-28 rounded-[4px] border-4 border-white bg-[#0F2544] object-cover shadow-none"
               />
             ) : (
-              <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-2xl border-4 border-white bg-[#0F2544] text-[#C9A227] text-3xl font-bold shadow-md">
+              <div className="flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-[4px] border-4 border-white bg-[#0F2544] text-[#C9A227] text-3xl font-bold shadow-none">
                 {business.name.slice(0, 2).toUpperCase()}
               </div>
             )}
@@ -153,7 +153,7 @@ export default async function EmpresaDetalhePage({
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2544]">
                 {business.name}
               </h1>
 
@@ -235,7 +235,7 @@ export default async function EmpresaDetalhePage({
                   {business.images.map((img) => (
                     <div
                       key={img.id}
-                      className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                      className="overflow-hidden rounded-[4px] border border-slate-200 bg-slate-50"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -266,7 +266,7 @@ export default async function EmpresaDetalhePage({
                   <Link
                     key={job.id}
                     href={`/vagas/${job.id}`}
-                    className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 hover:border-[#0F2544] transition-colors"
+                    className="flex items-center justify-between gap-4 rounded-[4px] border border-slate-200 p-4 hover:border-[#0F2544] transition-colors"
                   >
                     <div>
                       <div className="font-semibold text-[#0F2544]">{job.title}</div>

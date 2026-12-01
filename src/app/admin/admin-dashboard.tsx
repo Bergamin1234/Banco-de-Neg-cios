@@ -258,7 +258,7 @@ export function AdminDashboard({
             <ShieldCheck className="h-3.5 w-3.5" />
             Administração Geral
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2544]">
             Painel Administrativo & Relatórios
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -276,7 +276,7 @@ export function AdminDashboard({
 
       {feedback && (
         <div
-          className={`rounded-xl border p-4 text-sm font-medium ${
+          className={`rounded-[4px] border p-4 text-sm font-medium ${
             feedback.type === "ok"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800"
               : "border-red-200 bg-red-50 text-red-700"
@@ -294,7 +294,7 @@ export function AdminDashboard({
               <span>Empresas Ativas</span>
               <Building2 className="h-4 w-4 text-[#0F2544]" />
             </div>
-            <div className="text-3xl font-extrabold text-[#0F2544]">{kpis.activeBusinesses}</div>
+            <div className="text-3xl font-bold text-[#0F2544]">{kpis.activeBusinesses}</div>
             <div className="text-xs text-amber-700 font-medium">
               {kpis.pendingBusinesses} aguardando aprovação/pagamento
             </div>
@@ -307,7 +307,7 @@ export function AdminDashboard({
               <span>MRR (Assinaturas)</span>
               <TrendingUp className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="text-3xl font-extrabold text-emerald-700">
+            <div className="text-3xl font-bold text-emerald-700">
               {formatCentsBRL(kpis.mrrCents)}
             </div>
             <div className="text-xs text-slate-500">Receita recorrente mensalizada</div>
@@ -320,7 +320,7 @@ export function AdminDashboard({
               <span>Receita de Banners</span>
               <Megaphone className="h-4 w-4 text-[#C9A227]" />
             </div>
-            <div className="text-3xl font-extrabold text-[#0F2544]">
+            <div className="text-3xl font-bold text-[#0F2544]">
               {formatCentsBRL(kpis.bannerRevenueCents)}
             </div>
             <div className="text-xs text-slate-500">Mídia promocional contratada</div>
@@ -333,7 +333,7 @@ export function AdminDashboard({
               <span>Cliques WhatsApp & IG</span>
               <MessageCircle className="h-4 w-4 text-emerald-600" />
             </div>
-            <div className="text-3xl font-extrabold text-[#0F2544]">{totalSocialClicks}</div>
+            <div className="text-3xl font-bold text-[#0F2544]">{totalSocialClicks}</div>
             <div className="text-xs text-slate-500">
               WA: {kpis.totalWhatsappClicks} • IG: {kpis.totalInstagramClicks} • Banners:{" "}
               {kpis.totalBannerClicks}
@@ -358,10 +358,10 @@ export function AdminDashboard({
                 return (
                   <div
                     key={key}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-3.5 py-2"
+                    className="flex items-center justify-between gap-3 rounded-[4px] border border-slate-200 px-3.5 py-2"
                   >
                     <Badge variant={cfg.badgeVariant}>{cfg.shortLabel}</Badge>
-                    <span className="text-lg font-extrabold text-[#0F2544]">
+                    <span className="text-lg font-bold text-[#0F2544]">
                       {kpis.resumesByAffiliation[key] ?? 0}
                     </span>
                   </div>
@@ -543,7 +543,7 @@ export function AdminDashboard({
                   return (
                     <div
                       key={fmt.id}
-                      className="rounded-xl border border-slate-200 p-3.5 space-y-2.5"
+                      className="rounded-[4px] border border-slate-200 p-3.5 space-y-2.5"
                     >
                       <div className="font-semibold text-sm text-[#0F2544]">{fmt.name}</div>
                       <div className="flex items-center gap-2">
@@ -603,7 +603,7 @@ export function AdminDashboard({
                           position: e.target.value as BannerPosition,
                         })
                       }
-                      className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                      className="flex h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm"
                     >
                       {Object.entries(BANNER_POSITION_LABELS).map(([k, label]) => (
                         <option key={k} value={k}>
@@ -657,7 +657,7 @@ export function AdminDashboard({
                 </div>
 
                 <div className="flex items-center justify-between gap-3 pt-1">
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
+                  <label className="inline-flex items-center gap-2 rounded-[4px] border border-slate-300 bg-white px-3 py-2 text-xs font-medium cursor-pointer hover:bg-slate-50">
                     <Upload className="h-4 w-4" />
                     <span>Enviar Imagem do Banner</span>
                     <input
@@ -780,7 +780,7 @@ export function AdminDashboard({
                 {plans.map((p) => {
                   const edit = planEdits[p.id];
                   return (
-                    <div key={p.id} className="rounded-xl border border-slate-200 p-4 space-y-3">
+                    <div key={p.id} className="rounded-[4px] border border-slate-200 p-4 space-y-3">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div className="sm:col-span-2 space-y-1">
                           <Label className="text-xs">Nome do Plano</Label>
@@ -875,7 +875,7 @@ export function AdminDashboard({
                   </Button>
                 </div>
 
-                <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+                <div className="divide-y divide-slate-100 rounded-[4px] border border-slate-200">
                   {categories.map((cat) => (
                     <div
                       key={cat.id}
@@ -920,7 +920,7 @@ export function AdminDashboard({
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium"
+                  className="h-9 rounded-[4px] border border-slate-300 bg-white px-3 text-xs font-medium"
                 >
                   <option value="ALL">Todos os Status</option>
                   <option value="ACTIVE">Adimplentes (ACTIVE)</option>

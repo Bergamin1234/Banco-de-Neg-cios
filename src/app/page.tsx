@@ -2,12 +2,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   BriefcaseBusiness,
+  Building2,
   Check,
   FileUser,
   Megaphone,
   Search,
-  ShieldCheck,
-  Sparkles,
   MapPin,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -120,39 +119,62 @@ export default async function HomePage() {
         0,
       ];
 
-  return (
-    <div className="space-y-16 pb-20">
-      {/* 1. Carrossel de Banners Promocionais no Topo */}
-      <HeroBannerCarousel banners={heroBanners} />
+  const quickServices = [
+    {
+      href: "/empresas",
+      title: "Consultar Empresas",
+      description: "Pesquise fornecedores, escritórios e prestadores de serviço por cidade e segmento.",
+      icon: Building2,
+    },
+    {
+      href: "/vagas",
+      title: "Vagas de Emprego",
+      description: "Acesse oportunidades abertas com candidatura gratuita pela plataforma ou WhatsApp.",
+      icon: BriefcaseBusiness,
+    },
+    {
+      href: "/cadastro?tipo=CANDIDATO",
+      title: "Cadastrar Currículo",
+      description: "Serviço 100% gratuito para Maçons, DeMolays, Filhas de Jó e Comunidade.",
+      icon: FileUser,
+    },
+    {
+      href: "/cadastro?tipo=EMPRESA",
+      title: "Anunciar Empresa",
+      description: "Divulgue seus produtos e serviços no diretório oficial a partir de R$ 20,00/mês.",
+      icon: Megaphone,
+    },
+  ];
 
-      {/* 2. Hero Institucional + Barra de Busca Unificada */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-2">
-        <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xs">
-          <div className="max-w-3xl space-y-3 mb-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#0F2544]/8 px-3.5 py-1 text-xs font-semibold text-[#0F2544]">
-              <ShieldCheck className="h-4 w-4 text-[#C9A227]" />
-              <span>Confiança, Fraternidade e Fomento Empresarial</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F2544] tracking-tight">
-              Encontre empresas de Irmãos, contrate serviços de confiança e conecte talentos
+  return (
+    <div className="pb-16 space-y-12">
+      {/* 1. Faixa Institucional de Pesquisa (Padrão Portal de Serviços Gov.br) */}
+      <section className="bg-[#0F2544] text-white border-b-4 border-[#C9A227]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#DFBE4B]">
+              Portal Oficial de Negócios e Empregabilidade
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              O que você procura no Banco de Negócios?
             </h1>
-            <p className="text-sm sm:text-base text-slate-600">
-              Busque negócios verificados em todo o Brasil com contato imediato no WhatsApp e Instagram.
+            <p className="text-sm text-slate-200 leading-relaxed">
+              Consulte empresas e profissionais verificados, divulgue seus serviços ou acesse gratuitamente o banco de currículos e vagas.
             </p>
           </div>
 
           <form
             action="/empresas"
             method="GET"
-            className="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200"
+            className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white p-2.5 rounded-[4px] border border-slate-300"
           >
             <div className="sm:col-span-6 relative">
-              <Search className="absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
               <input
                 type="text"
                 name="q"
-                placeholder="Buscar empresa, produto, serviço ou cidade..."
-                className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2544]"
+                placeholder="Digite o nome da empresa, produto, serviço ou cidade..."
+                className="h-10 w-full rounded-[4px] border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0F2544]"
               />
             </div>
 
@@ -160,7 +182,7 @@ export default async function HomePage() {
               <select
                 name="categoria"
                 defaultValue=""
-                className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2544]"
+                className="h-10 w-full rounded-[4px] border border-slate-300 bg-white px-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2544]"
               >
                 <option value="">Todas as Categorias</option>
                 {categories.map((cat) => (
@@ -172,87 +194,116 @@ export default async function HomePage() {
             </div>
 
             <div className="sm:col-span-2">
-              <Button type="submit" size="lg" className="w-full h-11 rounded-xl">
-                Buscar
+              <Button type="submit" variant="gold" className="w-full h-10">
+                Pesquisar
               </Button>
             </div>
           </form>
+
+          {/* Acesso Rápido por Serviço */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            {quickServices.map((srv) => {
+              const Icon = srv.icon;
+              return (
+                <Link
+                  key={srv.title}
+                  href={srv.href}
+                  className="group flex flex-col justify-between rounded-[4px] bg-white text-slate-900 p-4 border-t-4 border-[#C9A227] hover:bg-[#F8FAFC] transition-colors"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Icon className="h-5 w-5 text-[#0F2544]" />
+                      <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#0F2544] transition-colors" />
+                    </div>
+                    <h2 className="text-sm font-bold text-[#0F2544]">{srv.title}</h2>
+                    <p className="text-xs text-slate-600 leading-relaxed">{srv.description}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 3. Grid de Categorias Populares */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-end justify-between gap-4">
+      {/* 2. Carrossel de Banners Promocionais (se houver ativos) */}
+      <HeroBannerCarousel banners={heroBanners} />
+
+      {/* 3. Segmentos e Categorias */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 section-heading">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0F2544]">
-              Categorias em Destaque
+            <h2 className="text-xl font-bold text-[#0F2544]">
+              Navegue por Segmento de Atuação
             </h2>
-            <p className="text-sm text-slate-600">
-              Explore empresas e profissionais liberais por segmento de atuação
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Selecione uma categoria para listar empresas e profissionais disponíveis
             </p>
           </div>
           <Link
             href="/empresas"
-            className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-[#0F2544] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#0F2544] hover:underline"
           >
-            Ver todas <ArrowRight className="h-4 w-4" />
+            Ver diretório completo <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               href={`/empresas?categoria=${cat.slug}`}
-              className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 text-center transition-all hover:border-[#C9A227] hover:shadow-sm"
+              className="group flex items-center gap-3 rounded-[4px] border border-slate-300 bg-white p-3.5 hover:border-[#0F2544] hover:bg-[#F8FAFC] transition-colors"
             >
-              <div className="mb-2.5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F2544]/6 text-[#0F2544] group-hover:bg-[#0F2544] group-hover:text-[#C9A227] transition-colors">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#EEF2F6] text-[#0F2544] border border-slate-200 group-hover:bg-[#0F2544] group-hover:text-[#C9A227] transition-colors">
                 <CategoryIcon name={cat.icon} className="h-5 w-5" />
               </div>
-              <span className="text-xs font-semibold text-slate-800 line-clamp-2 leading-snug">
-                {cat.name}
-              </span>
-              <span className="mt-1 text-[11px] text-slate-400">
-                {cat._count.businesses} {cat._count.businesses === 1 ? "empresa" : "empresas"}
-              </span>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-[#0F2544] truncate">{cat.name}</div>
+                <div className="text-xs text-slate-500">
+                  {cat._count.businesses}{" "}
+                  {cat._count.businesses === 1 ? "registro ativo" : "registros ativos"}
+                </div>
+              </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 4. Vitrine de Empresas em Destaque */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* 4. Empresas em Destaque */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 section-heading">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0F2544]">
-              Empresas em Destaque
+            <h2 className="text-xl font-bold text-[#0F2544]">
+              Empresas e Serviços Cadastrados
             </h2>
-            <p className="text-sm text-slate-600">
-              Conecte-se diretamente pelo WhatsApp ou siga no Instagram
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Contato direto via WhatsApp e Instagram com anunciantes ativos
             </p>
           </div>
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" size="sm">
             <Link href="/empresas">
-              Explorar Diretório Completo
+              Consultar Todos
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>
 
         {featuredBusinesses.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center space-y-3">
-            <h3 className="text-lg font-bold text-[#0F2544]">
-              Espaço pronto para as primeiras empresas da rede
-            </h3>
-            <p className="text-sm text-slate-500 max-w-lg mx-auto">
-              Cadastre sua empresa para aparecer em destaque no diretório com botões diretos para WhatsApp e Instagram.
-            </p>
-            <Button asChild variant="gold">
-              <Link href="/cadastro?tipo=EMPRESA">Anunciar Minha Empresa Agora</Link>
+          <div className="rounded-[4px] border border-slate-300 bg-white p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-l-4 border-l-[#0F2544]">
+            <div className="space-y-1">
+              <h3 className="text-base font-bold text-[#0F2544]">
+                Diretório pronto para novos cadastros empresariais
+              </h3>
+              <p className="text-sm text-slate-600">
+                Cadastre sua empresa para disponibilizar seus dados comerciais, produtos, serviços e canais de atendimento.
+              </p>
+            </div>
+            <Button asChild variant="default" className="shrink-0">
+              <Link href="/cadastro?tipo=EMPRESA">Cadastrar Empresa</Link>
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {featuredBusinesses.map((business) => (
               <BusinessCard key={business.id} business={business} />
             ))}
@@ -260,79 +311,79 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* 5. Banner Promocional Intermediário (MEIO_PAGINA) */}
+      {/* 5. Banner Promocional Intermediário */}
       {midBanner && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PromoBannerSlot banner={midBanner} label="Parceiro em Destaque" />
+          <PromoBannerSlot banner={midBanner} label="Espaço Promocional" />
         </section>
       )}
 
       {/* 6. Banco de Currículos e Vagas — 100% Gratuito */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-[4px] border border-slate-300 border-t-4 border-t-[#0F2544] bg-white p-6 sm:p-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-4">
-              <Badge variant="success" className="text-xs px-3 py-1">
-                100% Gratuito • Compromisso Social & Fraterno
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
-                Banco de Currículos e Vagas de Emprego
+              <Badge variant="success">Serviço Público & Fraterno • 100% Gratuito</Badge>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F2544]">
+                Banco de Currículos e Mural de Vagas
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Apoiamos a empregabilidade e o crescimento profissional de{" "}
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Espaço destinado ao fomento profissional de{" "}
                 <strong>Maçons, Ordem DeMolay, Filhas de Jó (FDJ) e Comunidade em Geral</strong>.
-                Cadastre seu currículo com upload de PDF gratuitamente ou publique vagas sem custo.
+                O cadastro de currículos com anexo em PDF e a publicação de vagas são totalmente gratuitos e seguem rigorosamente a LGPD.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-1">
                 {Object.entries(AFFILIATION_CONFIG).map(([key, cfg]) => (
-                  <Badge key={key} variant={cfg.badgeVariant} className="px-3 py-1">
+                  <Badge key={key} variant={cfg.badgeVariant}>
                     {cfg.label}
                   </Badge>
                 ))}
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <Button asChild variant="default" size="lg">
+                <Button asChild variant="default">
                   <Link href="/cadastro?tipo=CANDIDATO">
-                    <FileUser className="h-4 w-4" />
-                    Cadastrar Meu Currículo Grátis
+                    <FileUser className="h-4 w-4 text-[#C9A227]" />
+                    Cadastrar Currículo Gratuito
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg">
+                <Button asChild variant="outline">
                   <Link href="/vagas">
                     <BriefcaseBusiness className="h-4 w-4" />
-                    Ver Vagas Abertas ({latestJobs.length}+)
+                    Consultar Vagas ({latestJobs.length})
                   </Link>
                 </Button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-3">
-              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <span>Vagas Recentes</span>
-                <span>{totalPublicResumes} currículos ativos</span>
+            <div className="lg:col-span-5 space-y-3 border-t lg:border-t-0 lg:border-l border-slate-200 pt-5 lg:pt-0 lg:pl-6">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#0F2544] pb-2 border-b border-slate-200">
+                <span>Últimas Vagas Publicadas</span>
+                <span className="text-slate-500 font-semibold">
+                  {totalPublicResumes} currículos ativos
+                </span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-slate-200 border border-slate-200 rounded-[4px]">
                 {latestJobs.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
-                    Nenhuma vaga publicada ainda. Empresas cadastradas podem divulgar oportunidades gratuitamente.
+                  <div className="p-5 text-xs text-slate-600 bg-[#F8FAFC]">
+                    Nenhuma vaga aberta no momento. Empresas cadastradas podem publicar oportunidades gratuitamente no Painel do Anunciante.
                   </div>
                 ) : (
                   latestJobs.map((job) => (
                     <Link
                       key={job.id}
                       href={`/vagas/${job.id}`}
-                      className="block rounded-xl border border-slate-200 p-4 hover:border-[#0F2544] hover:bg-slate-50/70 transition-all"
+                      className="block p-3.5 hover:bg-[#F4F6F9] transition-colors"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="font-semibold text-sm text-[#0F2544]">{job.title}</div>
-                        <Badge variant="outline" className="text-[11px] shrink-0">
+                        <div className="font-bold text-sm text-[#0F2544]">{job.title}</div>
+                        <Badge variant="secondary" className="shrink-0">
                           {WORK_MODEL_LABELS[job.workModel]}
                         </Badge>
                       </div>
-                      <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
+                      <div className="mt-1 flex items-center justify-between text-xs text-slate-600">
                         <span>{job.business.name}</span>
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="h-3 w-3" />
@@ -348,114 +399,100 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7. Seção Anuncie sua Empresa (R$ 20/mês, R$ 200/ano e Banners Extras) */}
-      <section id="planos" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 scroll-mt-24">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#C9A227]/15 px-3 py-1 text-xs font-bold text-[#8A6D14]">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>ANUNCIE SUA EMPRESA NO BANCO DE NEGÓCIOS</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F2544]">
-            Investimento acessível para fortalecer seus negócios
+      {/* 7. Tabela de Planos e Banners Extras */}
+      <section id="planos" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 scroll-mt-24">
+        <div className="section-heading">
+          <h2 className="text-xl font-bold text-[#0F2544]">
+            Planos de Assinatura Empresarial e Espaços de Banner
           </h2>
-          <p className="text-sm sm:text-base text-slate-600">
-            Divulgue seus produtos e serviços para toda a rede, gere artes automáticas para Instagram/WhatsApp e contrate banners extras quando desejar.
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Valores transparentes para divulgação institucional da sua empresa e contratação opcional de mídia em destaque
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
           {plans.map((plan) => {
             const isYearly = plan.interval === "YEARLY";
             return (
               <Card
                 key={plan.id}
                 className={`flex flex-col justify-between ${
-                  isYearly
-                    ? "border-2 border-[#C9A227] shadow-md relative"
-                    : "border-slate-200"
+                  isYearly ? "border-t-4 border-t-[#C9A227]" : "border-t-4 border-t-[#0F2544]"
                 }`}
               >
-                {isYearly && (
-                  <div className="bg-[#C9A227] text-[#0F2544] text-center text-xs font-extrabold uppercase tracking-wider py-1.5 rounded-t-lg">
-                    Mais Escolhido • 2 Meses Grátis (Economize R$ 40,00)
+                <CardHeader className="bg-[#F8FAFC]">
+                  <div className="flex items-center justify-between gap-2">
+                    <CardTitle className="text-lg">{plan.name}</CardTitle>
+                    {isYearly && <Badge variant="gold">Economia de R$ 40,00</Badge>}
                   </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="text-xl">{plan.name}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>
-                  <div className="pt-3 flex items-baseline gap-1">
-                    <span className="text-4xl font-extrabold text-[#0F2544]">
+                  <div className="pt-2 flex items-baseline gap-1">
+                    <span className="text-3xl font-bold text-[#0F2544]">
                       {formatCentsBRL(plan.priceCents)}
                     </span>
-                    <span className="text-sm text-slate-500 font-medium">
-                      /{isYearly ? "ano" : "mês"}
+                    <span className="text-xs font-semibold uppercase text-slate-500">
+                      / {isYearly ? "ano" : "mês"}
                     </span>
                   </div>
                 </CardHeader>
 
-                <CardContent className="space-y-2.5">
+                <CardContent className="space-y-2.5 flex-1">
                   {plan.features.map((feat) => (
                     <div key={feat} className="flex items-start gap-2 text-sm text-slate-700">
-                      <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <Check className="h-4 w-4 text-[#0F2544] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
                 </CardContent>
 
-                <CardFooter className="pt-4">
+                <CardFooter className="border-t border-slate-200 pt-4">
                   <Button
                     asChild
                     variant={isYearly ? "gold" : "default"}
-                    size="lg"
                     className="w-full"
                   >
-                    <Link href="/cadastro?tipo=EMPRESA">
-                      Quero Anunciar Agora
-                    </Link>
+                    <Link href="/cadastro?tipo=EMPRESA">Contratar {plan.name}</Link>
                   </Button>
                 </CardFooter>
               </Card>
             );
           })}
 
-          {/* Card de Mídia Extra — Banners Promocionais */}
-          <Card className="flex flex-col justify-between bg-[#0F2544] text-white border-[#193B68]">
-            <CardHeader>
-              <div className="flex items-center gap-2 text-[#DFBE4B] text-xs font-bold uppercase tracking-wider">
+          {/* Quadro de Banners Promocionais */}
+          <Card className="flex flex-col justify-between border-t-4 border-t-[#0F2544] bg-white">
+            <CardHeader className="bg-[#0F2544] text-white border-b-0">
+              <div className="flex items-center gap-2 text-[#DFBE4B] text-[11px] font-bold uppercase tracking-wider">
                 <Megaphone className="h-4 w-4" />
-                <span>Mídia Promocional Extra</span>
+                <span>Mídia Opcional (Avulsa)</span>
               </div>
-              <CardTitle className="text-xl text-white pt-1">
-                Banners em Destaque
+              <CardTitle className="text-lg text-white pt-0.5">
+                Banners Promocionais
               </CardTitle>
-              <CardDescription className="text-slate-300">
-                Multiplique seus cliques no WhatsApp e Instagram com espaços nobres de alta visibilidade e métricas de CTR em tempo real.
+              <CardDescription className="text-slate-300 text-xs">
+                Contratação mensal separada com relatórios de impressões, cliques e CTR.
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-3">
+            <CardContent className="divide-y divide-slate-200 flex-1 py-2">
               {bannerFormats.map((fmt) => (
-                <div
-                  key={fmt.id}
-                  className="rounded-xl border border-white/15 bg-white/5 p-3 flex items-center justify-between gap-2"
-                >
+                <div key={fmt.id} className="py-3 flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-sm font-semibold text-white">{fmt.name}</div>
-                    <div className="text-[11px] text-slate-300">{fmt.dimensionsLabel}</div>
+                    <div className="text-sm font-bold text-[#0F2544]">{fmt.name}</div>
+                    <div className="text-xs text-slate-500">{fmt.dimensionsLabel}</div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-sm font-bold text-[#DFBE4B]">
+                    <div className="text-sm font-bold text-[#0F2544]">
                       {formatCentsBRL(fmt.priceCents)}
                     </div>
-                    <div className="text-[10px] text-slate-300">por mês</div>
+                    <div className="text-[11px] text-slate-500">mensal</div>
                   </div>
                 </div>
               ))}
             </CardContent>
 
-            <CardFooter className="pt-4">
-              <Button asChild variant="gold" size="lg" className="w-full">
-                <Link href="/painel/empresa">Contratar Espaço de Banner</Link>
+            <CardFooter className="border-t border-slate-200 pt-4">
+              <Button asChild variant="outline" className="w-full">
+                <Link href="/painel/empresa">Solicitar Espaço de Banner</Link>
               </Button>
             </CardFooter>
           </Card>

@@ -11,6 +11,7 @@ import {
   SubscriptionStatus,
 } from "@prisma/client";
 import { AdminDashboard } from "./admin-dashboard";
+import { PageBreadcrumb } from "@/components/layout/breadcrumb";
 
 export const metadata = {
   title: "Painel Administrativo",
@@ -115,7 +116,9 @@ export default async function AdminPage() {
   }
 
   return (
-    <AdminDashboard
+    <div>
+      <PageBreadcrumb items={[{ label: "Painel Administrativo" }]} />
+      <AdminDashboard
       kpis={{
         activeBusinesses,
         pendingBusinesses,
@@ -181,6 +184,7 @@ export default async function AdminPage() {
         currentPeriodEnd: s.currentPeriodEnd?.toISOString() ?? null,
         graceEndsAt: s.graceEndsAt?.toISOString() ?? null,
       }))}
-    />
+      />
+    </div>
   );
 }

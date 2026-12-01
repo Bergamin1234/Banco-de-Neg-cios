@@ -64,7 +64,7 @@ export function JobApplyBox({
     <div className="space-y-4">
       {feedback && (
         <div
-          className={`rounded-xl border p-3 text-xs font-medium ${
+          className={`rounded-[4px] border p-3 text-xs font-medium ${
             feedback.type === "ok"
               ? "border-emerald-200 bg-emerald-50 text-emerald-800"
               : "border-red-200 bg-red-50 text-red-700"
@@ -75,12 +75,12 @@ export function JobApplyBox({
       )}
 
       {applied ? (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 flex items-center gap-2.5 text-sm font-semibold text-emerald-800">
+        <div className="rounded-[4px] border border-emerald-200 bg-emerald-50 p-4 flex items-center gap-2.5 text-sm font-semibold text-emerald-800">
           <CheckCircle2 className="h-5 w-5 shrink-0" />
           <span>Candidatura já enviada com seu currículo pela plataforma!</span>
         </div>
       ) : !isAuthenticated ? (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+        <div className="rounded-[4px] border border-slate-200 bg-slate-50 p-4 space-y-3">
           <p className="text-xs text-slate-600">
             Crie sua conta gratuita ou entre para enviar seu currículo diretamente pela plataforma:
           </p>
@@ -94,7 +94,7 @@ export function JobApplyBox({
           </div>
         </div>
       ) : !hasResume ? (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3">
+        <div className="rounded-[4px] border border-amber-200 bg-amber-50 p-4 space-y-3">
           <p className="text-xs text-amber-900">
             Complete seu currículo gratuito (leva 2 minutos) para se candidatar com 1 clique:
           </p>
