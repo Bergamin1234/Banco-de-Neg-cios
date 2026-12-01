@@ -15,16 +15,9 @@ const isRemoteDb =
 
 if (isRemoteDb) {
   try {
-    console.log("Banco PostgreSQL remoto detectado. Aplicando migrations...");
+    console.log("Banco PostgreSQL remoto detectado. Aplicando migrations e seed idempotente...");
     run("npx prisma migrate deploy");
-
-    // Executa seed inicial apenas se ainda não houver planos cadastrados
-    const checkCmd = `node -e "const { PrismaClient } = require('@prisma/client'); const p = new PrismaClient(); p.subscriptionPlan.count().then(c => { console.log('PLANS_COUNT=' + c); return p.$disconnect(); })"`;
-    const out = execSync(checkCmd, { encoding: "utf-8" });
-    if (out.includes("PLANS_COUNT=0")) {
-      console.log("Banco vazio detectado no primeiro deploy. Executando seed inicial...");
-      run("npx prisma db seed");
-    }
+    run("npx prisma db seed");
   } catch (err) {
     console.warn("Aviso ao sincronizar banco remoto durante o build:", err?.message || err);
   }

@@ -84,20 +84,13 @@ Aplicação web SaaS/Marketplace institucional desenvolvida em **Next.js 15 (App
 
 ---
 
-## Credenciais de Teste (Criadas pelo Seed)
+## Acesso Administrativo
 
-Todas as contas de demonstração utilizam a senha **`Senha@123`** (também disponíveis para preenchimento com 1 clique na tela `/entrar`):
+A conta administrativa é provisionada de forma segura via variáveis de ambiente (`ADMIN_EMAIL` e `ADMIN_PASSWORD`) pelo script idempotente `prisma/seed.ts` (com hash `bcrypt` custo 12), sem armazenar senhas no código-fonte.
 
-| Perfil | E-mail | Descrição |
-| :--- | :--- | :--- |
-| **Administrador** | `admin@bancodenegocios.com.br` | Acesso completo a `/admin`, KPIs, aprovação, preços e CSV |
-| **Empresa (Anual)** | `comercial@hiramtech.com.br` | Hiram Tech — Anúncio ativo, banners e vagas |
-| **Empresa (Mensal)** | `diretoria@valecontabil.com.br` | Vale Contabilidade — Anúncio ativo |
-| **Empresa (Em Análise)** | `bistro@dompedrogastronomia.com.br` | Dom Pedro Gastronomia — Para testar moderação no Admin |
-| **Candidato (Maçom)** | `carlos.macom@email.com` | Currículo público com PDF (`MACOM`) |
-| **Candidato (DeMolay)** | `lucas.demolay@email.com` | Currículo público com PDF (`DEMOLAY`) |
-| **Candidato (FDJ)** | `mariana.fdj@email.com` | Currículo público com PDF (`FDJ`) |
-| **Candidato (Comunidade)** | `rafael.comunidade@email.com` | Currículo público com PDF (`COMUNIDADE`) |
+1. Configure `ADMIN_EMAIL` e `ADMIN_PASSWORD` no `.env` local (ou nas variáveis criptografadas da Vercel).
+2. Execute `npx prisma db seed` para criar ou rotacionar a senha administrativa com segurança (sem apagar nenhum dado real).
+3. Acesse `/entrar` e navegue para `/admin`.
 
 ---
 
