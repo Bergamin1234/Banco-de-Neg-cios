@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Building2, FileUser, AlertCircle, CheckCircle2 } from "lucide-react";
+import { GoogleIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -162,6 +163,26 @@ export function RegisterForm({
       </CardHeader>
 
       <CardContent>
+        <div className="mb-5 space-y-3">
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            className="w-full border-slate-400 bg-white text-slate-800 hover:bg-slate-50"
+            onClick={() => signIn("google", { callbackUrl: accountType === "EMPRESA" ? "/painel/empresa" : "/painel/curriculo" })}
+          >
+            <GoogleIcon className="h-4 w-4" />
+            <span>Continuar com Conta Google</span>
+          </Button>
+          <div className="relative flex items-center">
+            <div className="flex-grow border-t border-slate-200" />
+            <span className="mx-3 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              ou preencha o formulário abaixo
+            </span>
+            <div className="flex-grow border-t border-slate-200" />
+          </div>
+        </div>
+
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {serverError && (
             <div className="flex items-center gap-2 rounded-[4px] border border-red-200 bg-red-50 p-3 text-xs font-medium text-red-700">
